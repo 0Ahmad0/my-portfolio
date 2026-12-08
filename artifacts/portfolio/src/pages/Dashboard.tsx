@@ -54,12 +54,9 @@ import {
   type ContactMessage,
 } from "./dashboard/DashboardSections";
 
-/* Tabs stay 44px-tall thumb targets and never shrink inside the mobile scroll strip.
-   before:content-none drops .chamfer's cut-edge border redraw — a tab has no border
-   so it paints nothing, but its skewed box inflates the strip's scrollHeight to 177px
-   and lets focus/scrollIntoView shove the tabs out of view. */
+/* Tabs stay 44px-tall thumb targets and never shrink inside the mobile scroll strip. */
 const TAB =
-  "shrink-0 snap-start chamfer [--cut:7px] before:content-none! gap-1.5 min-h-11 px-3 sm:min-h-9 data-[state=active]:shadow-sm";
+  "shrink-0 snap-start gap-1.5 min-h-11 px-3 sm:min-h-9 data-[state=active]:shadow-sm";
 
 /* ─── Main Dashboard ─────────────────────────────────── */
 export default function Dashboard() {
@@ -250,7 +247,7 @@ function DashboardContent() {
           transition={{ duration: 0.5 }}
           className="w-full max-w-sm relative z-10"
         >
-          <Card className="glass chamfer [--cut:16px] border-border/60 shadow-2xl shadow-primary/10">
+          <Card className="glass [--cut:16px] border-border/60 shadow-2xl shadow-primary/10">
             <CardHeader className="text-center px-5 pt-6 pb-2 sm:px-6">
               <motion.div
                 animate={{ rotate: [0, 5, -5, 0] }}
@@ -259,7 +256,7 @@ function DashboardContent() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="w-16 h-16 chamfer [--cut:12px] bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-4"
+                className="w-16 h-16 [--cut:12px] bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-4"
               >
                 <LayoutDashboard className="w-8 h-8 text-primary" />
               </motion.div>
@@ -308,7 +305,7 @@ function DashboardContent() {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      className="!mt-4 text-sm text-destructive text-center bg-destructive/10 py-2.5 chamfer [--cut:8px] border border-destructive/20"
+                      className="!mt-4 text-sm text-destructive text-center bg-destructive/10 py-2.5 [--cut:8px] border border-destructive/20"
                     >
                       {error}
                     </motion.p>
@@ -353,7 +350,7 @@ function DashboardContent() {
       <div className="sticky top-0 z-50 bg-background/95 backdrop-blur-xl border-b border-border/50 px-4 py-2.5 sm:px-6 sm:py-3.5">
         <div className="max-w-6xl mx-auto flex justify-between items-center gap-3">
           <div className="flex items-center gap-2.5 min-w-0 sm:gap-3">
-            <div className="w-10 h-10 shrink-0 chamfer [--cut:8px] bg-primary/10 border border-primary/20 flex items-center justify-center">
+            <div className="w-10 h-10 shrink-0 [--cut:8px] bg-primary/10 border border-primary/20 flex items-center justify-center">
               <LayoutDashboard className="w-4 h-4 text-primary" />
             </div>
             <div className="min-w-0">

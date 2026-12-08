@@ -5,7 +5,7 @@ The homepage renders immediately while public portfolio data loads. Dashboard an
 ## Images and fonts
 
 - Responsive WebP files live in `public/images`, indexed by source URL in `src/assets/images.json`. Their filenames include content hashes; images reserve their dimensions and load lazily.
-- Inter and Cairo WOFF2 fonts are served locally from `public/fonts`; font licenses are included. Only the default Latin font is preloaded.
+- Alexandria (display), IBM Plex Sans Arabic (text) and JetBrains Mono (labels) are served locally from `public/fonts`, Arabic and Latin subsets only; font licenses are included. Only the Latin display font is preloaded.
 - `pnpm --filter @workspace/portfolio run images:optimize` discovers new images from public Supabase portfolio tables using the existing `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` environment variables. It never reads authentication or contact-message tables.
 - Builds reuse existing optimized files. If an image changes at the **same URL**, run `pnpm --filter @workspace/portfolio run images:optimize --refresh`, review the generated assets, and rebuild. New dashboard image URLs work immediately using their original source; the next build creates local variants for supported hosts.
 - Supported remote sources are GitHub, raw.githubusercontent.com, images.unsplash.com, and the configured Supabase host. Other hosts retain their original URLs. Failed downloads retain the last optimized version.

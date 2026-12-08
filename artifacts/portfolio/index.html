@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#0e0f0d" />
     <title>Ahmad Alhariri — Software Engineer & Flutter Developer</title>
     <meta
       name="description"
@@ -23,26 +23,16 @@
     <meta property="og:image" content="https://ahmadalhariri.dev/avatar.jpg" />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      // Fetch the saved theme while the app downloads, so the first render uses it
-      window.savedLook = fetch(
-        "%VITE_SUPABASE_URL%/rest/v1/portfolio_personal_info?select=primary_color,color_rotation_enabled,corner_style&is_primary=eq.true&limit=1",
-        { headers: { apikey: "%VITE_SUPABASE_PUBLISHABLE_KEY%" } },
-      )
-        .then((response) => (response.ok ? response.json() : []))
-        .then((rows) => rows[0])
-        .catch(() => undefined);
-    </script>
     <link
       rel="preload"
-      href="/fonts/3100e775e861.woff2"
+      href="/fonts/1cadde0e81ea.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <style>
       html {
-        background: #09090b;
+        background: #0e0f0d;
         color: #f2f2f2;
       }
       body {
@@ -68,7 +58,7 @@
         align-content: center;
         justify-items: center;
         gap: 1.25rem;
-        background: #09090b;
+        background: #0e0f0d;
         font-family: system-ui, sans-serif;
       }
       #root:not(:empty) ~ .splash {
@@ -80,7 +70,7 @@
         letter-spacing: -0.03em;
       }
       .splash-mark span {
-        color: #a78bfa;
+        color: #2fd08b;
       }
       .splash-track {
         position: relative;
@@ -88,14 +78,14 @@
         width: 14rem;
         max-width: 60vw;
         height: 1px;
-        background: #27272a;
+        background: #262824;
       }
       .splash-bar {
         position: absolute;
         inset: 0 auto;
         width: 33%;
-        background: #a78bfa;
-        box-shadow: 0 0 12px 2px rgba(167, 139, 250, 0.55);
+        background: #2fd08b;
+        box-shadow: 0 0 12px 2px rgba(47, 208, 139, 0.45);
         animation: splash-slide 1.6s ease-in-out infinite;
       }
       .splash-label {
@@ -103,7 +93,7 @@
         text-transform: uppercase;
         letter-spacing: 0.45em;
         padding-inline-start: 0.45em;
-        color: #71717a;
+        color: #9a9c94;
       }
       @keyframes splash-slide {
         from {

@@ -15,6 +15,16 @@ export type Project = {
   liveUrl?: string;
   androidUrl?: string;
   iosUrl?: string;
+  /** URL segment for /projects/:slug; empty until the Dec 2026 migration runs. */
+  slug?: string;
+  status?: "live" | "in_progress";
+  isFeatured?: boolean;
+  role?: string;
+  roleAr?: string;
+  problem?: string;
+  problemAr?: string;
+  decision?: string;
+  decisionAr?: string;
 };
 
 export type Experience = {
@@ -92,9 +102,6 @@ export type PersonalInfo = {
   avatarUrl: string;
   floatingSkills: string[];
   coreSkills: string[];
-  primaryColor: string;
-  colorRotationEnabled: boolean;
-  cornerStyle: "cut" | "rounded";
 };
 
 export const defaultFloatingSkills = ["Flutter", "Firebase", "C++", "React", "Git", "Dart"];
@@ -138,9 +145,6 @@ export const defaultPersonalInfo: PersonalInfo = {
   avatarUrl: "/avatar.jpg",
   floatingSkills: defaultFloatingSkills,
   coreSkills: defaultCoreSkills,
-  primaryColor: "#6D28D9",
-  colorRotationEnabled: false,
-  cornerStyle: "cut",
 };
 
 export const defaultProjects: Project[] = [
@@ -304,9 +308,6 @@ export const mapPersonalInfo = (row: Row): PersonalInfo => ({
   avatarUrl: row.avatar_url ?? "",
   floatingSkills: row.floating_skills ?? defaultFloatingSkills,
   coreSkills: row.core_skills ?? defaultCoreSkills,
-  primaryColor: row.primary_color ?? "#6D28D9",
-  colorRotationEnabled: row.color_rotation_enabled ?? false,
-  cornerStyle: row.corner_style === "rounded" ? "rounded" : "cut",
 });
 
 export const personalInfoPayload = (info: PersonalInfo) => ({
@@ -328,9 +329,6 @@ export const personalInfoPayload = (info: PersonalInfo) => ({
   avatar_url: info.avatarUrl,
   floating_skills: info.floatingSkills,
   core_skills: info.coreSkills,
-  primary_color: info.primaryColor,
-  color_rotation_enabled: info.colorRotationEnabled,
-  corner_style: info.cornerStyle,
 });
 
 export const mapProject = (row: Row): Project => ({
@@ -350,6 +348,15 @@ export const mapProject = (row: Row): Project => ({
   liveUrl: row.live_url ?? "",
   androidUrl: row.android_url ?? "",
   iosUrl: row.ios_url ?? "",
+  slug: row.slug ?? "",
+  status: row.status === "in_progress" ? "in_progress" : "live",
+  isFeatured: row.is_featured ?? false,
+  role: row.role ?? "",
+  roleAr: row.role_ar ?? "",
+  problem: row.problem ?? "",
+  problemAr: row.problem_ar ?? "",
+  decision: row.decision ?? "",
+  decisionAr: row.decision_ar ?? "",
 });
 
 export const projectPayload = (project: Partial<Project>) => ({
@@ -368,6 +375,15 @@ export const projectPayload = (project: Partial<Project>) => ({
   is_published: project.isPublished,
   is_pinned: project.isPinned,
   sort_order: project.sortOrder,
+  slug: project.slug || undefined,
+  status: project.status,
+  is_featured: project.isFeatured,
+  role: project.role,
+  role_ar: project.roleAr,
+  problem: project.problem,
+  problem_ar: project.problemAr,
+  decision: project.decision,
+  decision_ar: project.decisionAr,
 });
 
 export const mapExperience = (row: Row): Experience => ({

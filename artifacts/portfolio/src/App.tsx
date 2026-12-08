@@ -2,25 +2,29 @@ import { lazy, Suspense } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { PortfolioProvider } from "@/contexts/PortfolioContext";
-import PrimaryColorController from "@/components/PrimaryColorController";
 import Loader from "@/components/Loader";
-import { ThemeProvider } from "next-themes";
 import NotFound from "@/pages/not-found";
 import Portfolio from "@/pages/Portfolio";
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
+const ProjectPage = lazy(() => import("@/pages/ProjectPage"));
+
+const fallback = (
+  <main className="min-h-[100dvh] grid place-content-center">
+    <Loader />
+  </main>
+);
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Portfolio} />
+      <Route path="/projects/:slug">
+        <Suspense fallback={fallback}>
+          <ProjectPage />
+        </Suspense>
+      </Route>
       <Route path="/dashboard">
-        <Suspense
-          fallback={
-            <main className="min-h-[100dvh] grid place-content-center">
-              <Loader />
-            </main>
-          }
-        >
+        <Suspense fallback={fallback}>
           <Dashboard />
         </Suspense>
       </Route>
@@ -31,15 +35,12 @@ function Router() {
 
 function App() {
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-      <PortfolioProvider>
-        <PrimaryColorController />
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </PortfolioProvider>
-    </ThemeProvider>
+    <PortfolioProvider>
+      <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+        <Router />
+      </WouterRouter>
+      <Toaster />
+    </PortfolioProvider>
   );
 }
 

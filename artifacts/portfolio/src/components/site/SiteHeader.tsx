@@ -1,0 +1,104 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "wouter";
+import { Menu, X } from "lucide-react";
+import { useSite } from "./useSite";
+
+/** Top bar. On a project page the section links lead back to the homepage. */
+export default function SiteHeader({ onHome = true }: { onHome?: boolean }) {
+  const { t, ar, setLanguage, personalInfo } = useSite();
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const base = onHome ? "" : "/";
+  const links = [
+    ["work", t.nav.work],
+    ["experience", t.nav.experience],
+    ["reviews", t.nav.reviews],
+    ["about", t.nav.about],
+  ] as const;
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const toggleLanguage = () => setLanguage(ar ? "en" : "ar");
+  const name = ar ? personalInfo.nameAr || personalInfo.name : personalInfo.name;
+
+  return (
+    <header className="relative z-30">
+      <div className="wrap flex min-h-[72px] items-center justify-between gap-4">
+        <Link href="/" className="font-display text-[19px] font-extrabold whitespace-nowrap text-fg no-underline">
+          {name}
+        </Link>
+        <nav aria-label={t.menu} className="hidden items-center gap-7 text-[15px] lg:flex">
+          {links.map(([id, label]) => (
+            <a key={id} href={`${base}#${id}`} className="text-fg no-underline transition-colors hover:text-mint">
+              {label}
+            </a>
+          ))}
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            lang={ar ? "en" : "ar"}
+            className="min-h-10 rounded-full border border-line-2 px-4 text-sm text-fg transition-colors hover:border-fg-3"
+          >
+            {t.switchLang}
+          </button>
+          <a href={`${base}#contact`} className="btn btn-light min-h-11 px-5 text-[15px]">
+            {t.nav.contact}
+          </a>
+        </nav>
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            lang={ar ? "en" : "ar"}
+            aria-label={t.switchLang}
+            className="grid size-11 place-items-center rounded-full border border-line-2 text-sm font-semibold text-fg"
+          >
+            {t.switchLangShort}
+          </button>
+          <button
+            ref={menuButton}
+            type="button"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? t.closeMenu : t.menu}
+            onClick={() => setOpen((v) => !v)}
+            className="grid size-11 place-items-center rounded-full border border-line-2 text-fg"
+          >
+            {open ? <X className="size-[18px]" strokeWidth={1.75} /> : <Menu className="size-[18px]" strokeWidth={1.75} />}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav
+          id="site-menu"
+          aria-label={t.menu}
+          className="absolute inset-x-0 top-full border-y border-line bg-ink shadow-[0_24px_48px_rgba(0,0,0,0.5)] animate-in fade-in-0 slide-in-from-top-2 duration-200 lg:hidden"
+        >
+          <ul className="wrap flex flex-col py-3">
+            {[...links, ["contact", t.nav.contact] as const].map(([id, label]) => (
+              <li key={id}>
+                <a
+                  href={`${base}#${id}`}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-14 items-center border-b border-line font-display text-xl font-bold text-fg no-underline last:border-0"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
+  );
+}
