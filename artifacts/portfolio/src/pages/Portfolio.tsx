@@ -1,61 +1,69 @@
-import { lazy, Suspense, useEffect } from "react";
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Projects from "@/components/Projects";
-import Experience from "@/components/Experience";
-import Education from "@/components/Education";
-import Certificates from "@/components/Certificates";
-import Testimonials from "@/components/Testimonials";
-import Footer from "@/components/Footer";
-import AnimatedBackground from "@/components/AnimatedBackground";
+import { useEffect, useMemo } from "react";
 import { usePortfolio } from "@/contexts/PortfolioContext";
-
-const Contact = lazy(() => import("@/components/Contact"));
+import { siteCopy } from "@/lib/site-copy";
+import { sortExperience } from "@/lib/projects";
+import SiteHeader from "@/components/site/SiteHeader";
+import Hero from "@/components/site/Hero";
+import Featured from "@/components/site/Featured";
+import ProjectPanels from "@/components/site/ProjectPanels";
+import WorkList from "@/components/site/WorkList";
+import Reviews from "@/components/site/Reviews";
+import Experience from "@/components/site/Experience";
+import About from "@/components/site/About";
+import Closing from "@/components/site/Closing";
+import { useReveal } from "@/components/site/useReveal";
+import { arrangeProjects, averageRating, heroPhones, highlightReviews, reviewFor } from "@/components/site/selectors";
 
 export default function Portfolio() {
-  const { language, isLoading } = usePortfolio();
+  const { language, isLoading, siteProjects, siteTestimonials, experience, siteEducation, siteCertificates } = usePortfolio();
+  const ar = language === "ar";
+  const t = siteCopy[language];
+
   useEffect(() => {
-    // Keep early anchor navigation aligned when asynchronous sections finish loading.
+    document.title = ar ? "أحمد الحريري · مهندس برمجيات، موبايل وويب" : "Ahmad Alhariri · Software Engineer, Mobile & Web";
+  }, [ar]);
+
+  useEffect(() => {
+    // Keep early anchor navigation aligned once the data-driven sections exist.
     if (!isLoading && window.location.hash) {
-      document
-        .getElementById(window.location.hash.slice(1))
-        ?.scrollIntoView({ behavior: "instant" });
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
     }
   }, [isLoading]);
+
+  useReveal([isLoading, language]);
+
+  const { live, featured, panels, listed, inProgress } = useMemo(() => arrangeProjects(siteProjects), [siteProjects]);
+  const reviewOf = (p: Parameters<typeof reviewFor>[0]) => reviewFor(p, siteTestimonials);
+  const quoted = panels.map(reviewOf).filter((r): r is NonNullable<typeof r> => Boolean(r));
+  const average = averageRating(siteTestimonials);
+  const total = (featured ? 1 : 0) + panels.length;
+
   return (
-    <div className="min-h-[100dvh] bg-background text-foreground selection:bg-primary/30">
+    <div className="site min-h-[100dvh]">
       <a href="#main-content" className="skip-link">
-        {language === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}
+        {t.skip}
       </a>
-      <AnimatedBackground />
-      <Navbar />
-      <main id="main-content" tabIndex={-1}>
-        <Hero />
-        <About />
-        <Projects />
-        <Experience />
-        <Education />
-        <Certificates />
-        <Testimonials />
-        <Suspense
-          fallback={
-            <section
-              id="contact"
-              className="min-h-[900px]"
-              aria-busy="true"
-              aria-label={
-                language === "ar"
-                  ? "جارٍ تحميل قسم التواصل"
-                  : "Loading contact section"
-              }
-            />
-          }
-        >
-          <Contact />
-        </Suspense>
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        <Hero
+          phones={heroPhones([...panels, ...live])}
+          projectCount={live.length}
+          reviewCount={siteTestimonials.length}
+          averageRating={average}
+        />
+        <div id="work" className="mt-4">
+          {featured && <Featured project={featured} index={1} total={total} />}
+          <ProjectPanels projects={panels} reviewFor={reviewOf} startIndex={featured ? 2 : 1} total={total} />
+        </div>
+        <div className="relative z-10 bg-ink">
+          <WorkList title={t.wipTitle} meta={t.wipCount(inProgress.length)} projects={inProgress} />
+          {listed.length > 0 && <WorkList title={t.moreWork} projects={listed} />}
+          <Reviews shown={highlightReviews(siteTestimonials, quoted, ar)} all={siteTestimonials} average={average} />
+          <Experience jobs={sortExperience(experience)} />
+          <About education={siteEducation} certificates={siteCertificates} />
+        </div>
       </main>
-      <Footer />
+      <Closing />
     </div>
   );
 }

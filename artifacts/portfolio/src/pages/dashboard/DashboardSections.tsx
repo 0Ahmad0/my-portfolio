@@ -233,7 +233,7 @@ export function ProjectsSection({ onAdd, onEdit }: { onAdd: () => void; onEdit: 
                         height={56}
                         loading="lazy"
                         decoding="async"
-                        className="w-14 h-14 chamfer [--cut:8px] object-cover bg-muted shrink-0 border border-border/40"
+                        className="w-14 h-14 [--cut:8px] object-cover bg-muted shrink-0 border border-border/40"
                       />
                       <div className="min-w-0 flex-1">
                         {/* title on its own line — wrapping it with the badges made a ragged block */}
@@ -415,7 +415,7 @@ export function ExperienceSection({ onAdd, onEdit }: { onAdd: () => void; onEdit
                     }}
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 chamfer [--cut:8px] bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 [--cut:8px] bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
                         <Briefcase className="w-4.5 h-4.5 text-blue-500" />
                       </div>
                       <div className="min-w-0 flex-1">
@@ -482,7 +482,7 @@ export function EducationSection({ onAdd, onEdit }: { onAdd: () => void; onEdit:
                 }}
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 chamfer [--cut:8px] bg-green-500/10 border border-green-500/20 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 [--cut:8px] bg-green-500/10 border border-green-500/20 flex items-center justify-center shrink-0">
                     <GraduationCap className="w-4.5 h-4.5 text-green-500" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -587,7 +587,7 @@ export function CertificatesSection({ onAdd, onEdit }: { onAdd: () => void; onEd
                   >
                     <div className="flex items-center gap-3">
                       <div
-                        className="w-10 h-10 chamfer [--cut:8px] shrink-0 flex items-center justify-center"
+                        className="w-10 h-10 [--cut:8px] shrink-0 flex items-center justify-center"
                         style={{
                           background: `${c.badgeColor}20`,
                           border: `1px solid ${c.badgeColor}40`,
@@ -658,7 +658,7 @@ export function MessagesSection({
         <div className="space-y-3">
           {messages.map((msg, i) => (
             <motion.div key={msg.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, delay: i * 0.03 }}>
-              <Card className={`chamfer hover:border-primary/40 transition-colors ${msg.status === "new" ? "border-s-4 border-s-primary" : ""}`}>
+              <Card className={`hover:border-primary/40 transition-colors ${msg.status === "new" ? "border-s-4 border-s-primary" : ""}`}>
                 <CardContent className="p-4 sm:p-5">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                     <div className="flex-1 min-w-0">

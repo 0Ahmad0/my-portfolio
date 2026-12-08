@@ -32,7 +32,7 @@ export function SectionHeader({
   return (
     <div className="flex flex-col gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <div className="flex items-center gap-3 min-w-0">
-        <div className="w-10 h-10 shrink-0 chamfer [--cut:8px] flex items-center justify-center" style={{ background: `${color}20`, border: `1px solid ${color}33` }}>
+        <div className="w-10 h-10 shrink-0 [--cut:8px] flex items-center justify-center" style={{ background: `${color}20`, border: `1px solid ${color}33` }}>
           <Icon className="w-5 h-5" style={{ color }} />
         </div>
         <div className="min-w-0">
@@ -72,13 +72,13 @@ export function EmptyState({ icon: Icon, title, description, onAdd, addLabel }: 
         }}
         className="relative mb-6"
       >
-        <div className="w-24 h-24 chamfer [--cut:18px] bg-primary/10 border border-primary/20 flex items-center justify-center">
+        <div className="w-24 h-24 [--cut:18px] bg-primary/10 border border-primary/20 flex items-center justify-center">
           <Icon className="w-10 h-10 text-primary/60" />
         </div>
         <motion.div
           animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute inset-0 chamfer [--cut:18px] bg-primary/10"
+          className="absolute inset-0 [--cut:18px] bg-primary/10"
         />
         <motion.div
           animate={{ rotate: 360 }}
@@ -153,7 +153,7 @@ export function ItemCard({
         transition={{ duration: 0.3, delay: Math.min(index, 8) * 0.04 }}
         layout
       >
-        <Card className="chamfer hover:border-primary/40 transition-colors">
+        <Card className="hover:border-primary/40 transition-colors">
           {/* Mobile: content stacked over its own action row. Desktop: side by side. */}
           <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-5">
             <div className="flex-1 min-w-0">{children}</div>
@@ -276,9 +276,9 @@ export function StatBadge({ icon: Icon, label, value, color, className = "" }: {
     <motion.div
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`flex items-center gap-2.5 px-3 py-2.5 sm:px-4 chamfer bg-muted/40 border border-border/40 ${className}`}
+      className={`flex items-center gap-2.5 px-3 py-2.5 sm:px-4 bg-muted/40 border border-border/40 ${className}`}
     >
-      <div className="w-8 h-8 shrink-0 chamfer [--cut:6px] flex items-center justify-center" style={{ background: `${color}20`, border: `1px solid ${color}33` }}>
+      <div className="w-8 h-8 shrink-0 [--cut:6px] flex items-center justify-center" style={{ background: `${color}20`, border: `1px solid ${color}33` }}>
         <Icon className="w-4 h-4" style={{ color }} />
       </div>
       <div className="min-w-0">

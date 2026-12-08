@@ -4,23 +4,6 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { THEME_ROTATION_INTERVAL, CURATED_THEME_COLORS, getEffectiveThemeColor, themeColorVariables } from "../src/lib/theme-colors.ts";
-
-test("gray theme colors stay neutral instead of turning red", () => {
-  const gray = themeColorVariables("#BABABA");
-  assert.equal(gray["--brand-primary-light"], "0 0% 44%");
-  assert.equal(gray["--brand-accent-dark"], "0 0% 18%");
-  assert.equal(themeColorVariables("#B45309")["--brand-primary-light"], "26 90% 37%");
-});
-
-test("automatic colors advance once per minute while fixed colors stay selected", () => {
-  assert.equal(THEME_ROTATION_INTERVAL, 60_000);
-  assert.equal(getEffectiveThemeColor("#123456", true, 59_999), CURATED_THEME_COLORS[0].value);
-  assert.equal(getEffectiveThemeColor("#123456", true, 60_000), CURATED_THEME_COLORS[1].value);
-  assert.equal(getEffectiveThemeColor("#123456", true, 600_000), CURATED_THEME_COLORS[0].value);
-  assert.equal(getEffectiveThemeColor("#123456", false, 60_000), "#123456");
-});
-
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 test("every responsive image points to a real WebP with accurate srcset dimensions", async () => {
   const manifest = JSON.parse(
@@ -56,4 +39,30 @@ test("self-hosted fonts exist and the document remains zoomable and crawlable", 
   assert.doesNotMatch(html, /maximum-scale|user-scalable|fonts\.googleapis/);
   assert.match(html, /name="description"\s+content="[^\"]+"/);
   assert.match(html, /rel="canonical" href="https:\/\/ahmadalhariri\.dev\/"/);
+});
+
+test("experience sorts newest first and project slugs are URL-safe", async () => {
+  const { sortExperience, slugify, descriptionBlocks, formatPeriod } = await import("../src/lib/text.ts");
+  const job = (id, period) => ({ id, period, company: "", role: "", roleAr: "", description: "", descriptionAr: "" });
+  const order = sortExperience([
+    job("ptc", "2022 - 2023"),
+    job("daraa", "May 2026 - Aug 2026"),
+    job("smart", "2023"),
+    job("free", "2022 - Present"),
+    job("future", "2023 - 2025"),
+  ]).map((j) => j.id);
+  assert.deepEqual(order, ["free", "daraa", "future", "smart", "ptc"]);
+  assert.equal(slugify("Daraa Governorate Attendance Portal"), "daraa-governorate-attendance-portal");
+  assert.equal(slugify(" Daftar "), "daftar");
+  assert.equal(formatPeriod("May 2026 - Present", true), "أيار 2026 - الآن");
+  const blocks = descriptionBlocks("Intro line.\n\nKey Features:\n• One\n• Two");
+  assert.equal(blocks[0].text, "Intro line.");
+  assert.deepEqual(blocks[1], { heading: "Key Features:", items: ["One", "Two"] });
+});
+
+test("review countries keep their flag and follow the page language", async () => {
+  const { countryLabel } = await import("../src/lib/countries.ts");
+  assert.equal(countryLabel("السعودية🇸🇦", "en"), "🇸🇦 Saudi Arabia");
+  assert.equal(countryLabel("SY", "ar"), "🇸🇾 سوريا");
+  assert.equal(countryLabel("Atlantis", "en"), "Atlantis");
 });

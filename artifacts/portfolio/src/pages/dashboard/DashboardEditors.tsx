@@ -42,11 +42,21 @@ const blankProject = (): Omit<Project, "id"> => ({
   iosUrl: "",
   isPublished: true,
   isPinned: false,
+  slug: "",
+  status: "live",
+  isFeatured: false,
+  role: "",
+  roleAr: "",
+  problem: "",
+  problemAr: "",
+  decision: "",
+  decisionAr: "",
 });
 export function ProjectDialog({ open, initial, onSave, onClose }: { open: boolean; initial?: Project; onSave: (p: Omit<Project, "id">) => Promise<void>; onClose: () => void }) {
   const { language } = usePortfolio();
   const d = translations[language].dashboard;
   const labels = d.dialogs.project;
+  const ar = language === "ar";
   const [local, setLocal] = useState<Omit<Project, "id">>(initial ?? blankProject());
   const [saving, setSaving] = useState(false);
 
@@ -122,6 +132,61 @@ export function ProjectDialog({ open, initial, onSave, onClose }: { open: boolea
                 }
                 placeholder={labels.placeholderTags}
               />
+            </Field>
+          </FieldRow>
+
+          <FieldRow>
+            <Field label={ar ? "الحالة" : "Status"}>
+              <Select value={local.status ?? "live"} onValueChange={(v: "live" | "in_progress") => setLocal((l) => ({ ...l, status: v }))}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="live">{ar ? "منشور ومكتمل" : "Live"}</SelectItem>
+                  <SelectItem value="in_progress">{ar ? "قيد التطوير" : "In progress"}</SelectItem>
+                </SelectContent>
+              </Select>
+            </Field>
+            <Field label={ar ? "رابط الصفحة (slug)" : "Page URL (slug)"}>
+              <Input
+                value={local.slug || ""}
+                dir="ltr"
+                onChange={(e) => setLocal((l) => ({ ...l, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-") }))}
+                placeholder="daftar"
+              />
+            </Field>
+          </FieldRow>
+          <label className="flex min-h-11 items-center gap-3 text-sm font-medium">
+            <input
+              type="checkbox"
+              className="size-4 accent-[hsl(var(--primary))]"
+              checked={Boolean(local.isFeatured)}
+              onChange={(e) => setLocal((l) => ({ ...l, isFeatured: e.target.checked }))}
+            />
+            {ar ? "المشروع المختار (يظهر بمساحة كبيرة في الرئيسية)" : "Featured project (shown large on the homepage)"}
+          </label>
+          <FieldRow>
+            <Field label={ar ? "دوري في المشروع (إنجليزي)" : "My role (English)"}>
+              <Input value={local.role || ""} onChange={(e) => setLocal((l) => ({ ...l, role: e.target.value }))} placeholder="Sole developer: Flutter app and Supabase backend" />
+            </Field>
+            <Field label={ar ? "دوري في المشروع (عربي)" : "My role (Arabic)"}>
+              <Input value={local.roleAr || ""} dir="rtl" onChange={(e) => setLocal((l) => ({ ...l, roleAr: e.target.value }))} placeholder="مطوّر وحيد: التطبيق والخلفية" />
+            </Field>
+          </FieldRow>
+          <FieldRow>
+            <Field label={ar ? "المشكلة (إنجليزي)" : "The problem (English)"}>
+              <Textarea value={local.problem || ""} className="resize-none h-20" onChange={(e) => setLocal((l) => ({ ...l, problem: e.target.value }))} />
+            </Field>
+            <Field label={ar ? "المشكلة (عربي)" : "The problem (Arabic)"}>
+              <Textarea value={local.problemAr || ""} dir="rtl" className="resize-none h-20" onChange={(e) => setLocal((l) => ({ ...l, problemAr: e.target.value }))} />
+            </Field>
+          </FieldRow>
+          <FieldRow>
+            <Field label={ar ? "أهم قرار اتخذته (إنجليزي)" : "Key decision (English)"}>
+              <Textarea value={local.decision || ""} className="resize-none h-20" onChange={(e) => setLocal((l) => ({ ...l, decision: e.target.value }))} />
+            </Field>
+            <Field label={ar ? "أهم قرار اتخذته (عربي)" : "Key decision (Arabic)"}>
+              <Textarea value={local.decisionAr || ""} dir="rtl" className="resize-none h-20" onChange={(e) => setLocal((l) => ({ ...l, decisionAr: e.target.value }))} />
             </Field>
           </FieldRow>
 
