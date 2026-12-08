@@ -434,14 +434,6 @@ main[id] {
 }
 
 /* Loader sweep (components/Loader.tsx). */
-@keyframes slide {
-  from {
-    transform: translateX(-250%);
-  }
-  to {
-    transform: translateX(350%);
-  }
-}
 
 /* Hero entrance: the text is on screen from the first frame and only settles
    into place, so nothing waits on JavaScript or hides behind an animation. */
@@ -455,6 +447,11 @@ main[id] {
 }
 .hero-phone {
   transform: rotate(var(--r));
+}
+/* Held behind the intro curtain, then played as it lifts. */
+html:not(.ready) .hero-line,
+html:not(.ready) .hero-phone {
+  animation-play-state: paused;
 }
 @keyframes hero-rise {
   from {

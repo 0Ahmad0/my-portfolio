@@ -1,29 +1,16 @@
-/* Brand loader. No framer-motion, no deps: this ships in the main bundle and has
-   to paint the instant it mounts. Animation reuses the `slide` keyframe in index.css.
-   role="status" + the visible "Loading" text is the accessible name — no aria-label. */
+/* The same mark as the intro curtain in index.html (its classes live there, so
+   this paints with no extra CSS or JS). role="status" + sr-only text names it. */
 export default function Loader({ className = "" }: { className?: string }) {
   return (
-    <div
-      role="status"
-      className={`grid justify-items-center gap-5 ${className}`}
-    >
-      <span
-        dir="ltr"
-        className="text-2xl font-bold tracking-tighter sm:text-3xl"
-      >
-        AHMAD<span className="text-primary">.DEV</span>
+    <div role="status" className={`grid justify-items-center gap-[1.4rem] ${className}`}>
+      <span className="splash-logo text-fg" dir="ltr" aria-hidden="true">
+        <svg viewBox="0 0 92 92">
+          <rect x="1" y="1" width="90" height="90" rx="26" />
+        </svg>
+        <b>AH</b>
       </span>
-      <span className="relative block h-px w-56 max-w-[60vw] overflow-hidden bg-border">
-        {/* static half-lit bar by default; only motion-safe users get the sweep,
-            because the global reduced-motion rule would park it off-screen */}
-        <span className="absolute inset-y-0 start-0 w-full bg-primary/50 motion-safe:w-1/3 motion-safe:bg-primary motion-safe:shadow-[0_0_12px_2px_hsl(var(--primary)/0.55)] motion-safe:animate-[slide_1.6s_ease-in-out_infinite]" />
-      </span>
-      <span
-        dir="ltr"
-        className="ps-[0.45em] text-[10px] uppercase tracking-[0.45em] text-muted-foreground"
-      >
-        Loading
-      </span>
+      <span className="splash-line" aria-hidden="true" />
+      <span className="sr-only">Loading</span>
     </div>
   );
 }

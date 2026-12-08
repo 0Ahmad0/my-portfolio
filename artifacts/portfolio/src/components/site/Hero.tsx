@@ -1,5 +1,6 @@
 import { ArrowDown } from "lucide-react";
 import ResponsiveImage from "@/components/ResponsiveImage";
+import { useVisitorCount } from "@/hooks/use-visitor-count";
 import Shot from "./Shot";
 import { useSite } from "./useSite";
 
@@ -19,6 +20,7 @@ const FAN = [
 
 export default function Hero({ phones, projectCount, reviewCount, averageRating }: HeroProps) {
   const { t, personalInfo } = useSite();
+  const { count: visitors } = useVisitorCount();
   return (
     <>
       <section className="wrap grid items-center gap-x-14 gap-y-10 pt-6 sm:pt-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:pt-12">
@@ -77,10 +79,16 @@ export default function Hero({ phones, projectCount, reviewCount, averageRating 
 
       <div className="wrap mt-10 lg:mt-9">
         <div className="grid gap-y-6 border-t border-line py-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-x-14">
-          <dl className="grid grid-cols-3 gap-4">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
             <Stat value="5+" label={t.stats.years} />
             <Stat value={String(projectCount)} label={t.stats.projects(projectCount)} />
             <Stat value={String(reviewCount)} label={t.stats.reviews(reviewCount)} title={t.stats.rating(averageRating)} />
+            {/* "—" holds the space until the count arrives, so nothing shifts. */}
+            <Stat
+              value={visitors === null ? "—" : new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(visitors)}
+              label={t.stats.visitors(visitors ?? 0)}
+              title={visitors === null ? undefined : visitors.toLocaleString("en")}
+            />
           </dl>
           <div className="min-w-0 border-t border-line pt-6 lg:border-t-0 lg:border-s lg:ps-14 lg:pt-0">
             <p className="ledger mb-3">{t.workedWith}</p>

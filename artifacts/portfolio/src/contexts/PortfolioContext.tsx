@@ -198,6 +198,11 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = language;
   }, [language]);
 
+  // Lifts the intro curtain in index.html once there is real content to show.
+  useEffect(() => {
+    if (!isLoading) document.documentElement.classList.add("ready");
+  }, [isLoading]);
+
   useEffect(() => {
     if (!supabase) {
       setIsLoading(false);

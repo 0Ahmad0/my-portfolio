@@ -54,6 +54,7 @@ export default function SiteHeader({ onHome = true }: { onHome?: boolean }) {
   const toggleTheme = () => {
     const next = !light;
     document.documentElement.classList.toggle("light", next);
+    document.documentElement.classList.toggle("dark", !next);
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", next ? "#f5f3ee" : "#0e0f0d");
