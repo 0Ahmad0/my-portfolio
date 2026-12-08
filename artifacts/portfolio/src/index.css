@@ -504,7 +504,7 @@ main[id] {
   transform: translateY(28px);
 }
 .reveal-wait[data-reveal="photo"] {
-  transform: translateY(20px) scale(0.94);
+  transform: translateY(40px);
 }
 .reveal-wait.revealed {
   opacity: 1;
@@ -513,4 +513,52 @@ main[id] {
     opacity 0.7s ease-out,
     transform 0.9s var(--ease-out-quint);
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Portrait: a green curtain lifts while the photo settles from a slow zoom,
+   then drifts with scroll (About.tsx) and leans in on hover. */
+.portrait-img {
+  transform: scale(var(--zoom, 1.12));
+  transition: transform 1.6s var(--ease-out-quint);
+}
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--color-forest);
+  transform: scaleY(0);
+  transform-origin: top;
+  pointer-events: none;
+}
+.portrait.reveal-wait .portrait-img {
+  --zoom: 1.4;
+}
+.portrait.reveal-wait::after {
+  transform: scaleY(1);
+}
+.portrait.reveal-wait.revealed .portrait-img {
+  --zoom: 1.12;
+}
+.portrait.reveal-wait.revealed::after {
+  transform: scaleY(0);
+  transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.15s;
+}
+.portrait figcaption {
+  z-index: 2;
+  transition: transform 0.8s var(--ease-out-quint);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait:hover .portrait-img {
+    --zoom: 1.17;
+  }
+  .portrait:hover figcaption {
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-img {
+    transform: none;
+    transition: none;
+  }
 }
