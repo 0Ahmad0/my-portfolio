@@ -11,6 +11,7 @@ import Reviews from "@/components/site/Reviews";
 import Experience from "@/components/site/Experience";
 import About from "@/components/site/About";
 import Closing from "@/components/site/Closing";
+import { useReveal } from "@/components/site/useReveal";
 import { arrangeProjects, averageRating, heroPhones, highlightReviews, reviewFor } from "@/components/site/selectors";
 
 export default function Portfolio() {
@@ -28,6 +29,8 @@ export default function Portfolio() {
       document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
     }
   }, [isLoading]);
+
+  useReveal([isLoading, language]);
 
   const { live, featured, panels, listed, inProgress } = useMemo(() => arrangeProjects(siteProjects), [siteProjects]);
   const reviewOf = (p: Parameters<typeof reviewFor>[0]) => reviewFor(p, siteTestimonials);

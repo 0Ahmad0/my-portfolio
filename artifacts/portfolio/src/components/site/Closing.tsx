@@ -31,7 +31,7 @@ function MessageForm() {
   };
 
   const field =
-    "w-full rounded-xl border border-[rgba(6,20,14,0.55)] bg-[rgba(255,255,255,0.35)] px-4 text-[16px] text-on-mint placeholder:text-[#1d4a38] focus:border-on-mint focus:outline-none focus-visible:outline-2 focus-visible:outline-on-mint";
+    "w-full rounded-xl border border-[rgba(255,255,255,0.18)] bg-[rgba(255,255,255,0.06)] px-4 text-[16px] text-paper placeholder:text-forest-3 focus:border-forest-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-mint";
   return (
     <form onSubmit={submit} className="grid gap-4" noValidate={false}>
       <h3 className="display text-[24px]">{t.form.title}</h3>
@@ -50,7 +50,7 @@ function MessageForm() {
         <textarea name="message" required minLength={10} rows={4} className={`${field} resize-y py-3`} aria-describedby="form-status" />
       </label>
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={status === "sending"} className="btn bg-on-mint text-paper hover:bg-ink disabled:opacity-60">
+        <button type="submit" disabled={status === "sending"} className="btn btn-primary disabled:opacity-60">
           {status === "sending" ? t.form.sending : t.form.send}
           <Send className="size-4 rtl:-scale-x-100" strokeWidth={1.75} aria-hidden="true" />
         </button>
@@ -74,19 +74,19 @@ export default function Closing() {
   const cv = personalInfo.cvUrl && personalInfo.cvUrl !== "#" ? personalInfo.cvUrl : "";
 
   return (
-    <footer id="contact" className="bg-mint pt-[clamp(64px,8vw,110px)] pb-10 text-on-mint">
+    <footer id="contact" className="on-dark bg-forest pt-[clamp(64px,8vw,110px)] pb-10 text-paper">
       <div className="wrap">
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <div className="min-w-0">
+          <div data-reveal className="min-w-0">
             <h2 className="display mb-5 text-[clamp(44px,7.4vw,112px)] !leading-[1.15]">{t.closingTitle}</h2>
-            <p className="lead mb-9 max-w-[30em] text-[clamp(17px,1.6vw,21px)] leading-[1.8] text-forest">{t.closingLead}</p>
+            <p className="lead mb-9 max-w-[30em] text-[clamp(17px,1.6vw,21px)] leading-[1.8] text-forest-fg">{t.closingLead}</p>
             <div className="flex flex-wrap gap-3">
-              <a href={`mailto:${personalInfo.email}`} className="btn min-h-14 bg-on-mint px-7 text-[17px] text-paper hover:bg-ink">
+              <a href={`mailto:${personalInfo.email}`} className="btn btn-primary min-h-14 px-7 text-[17px]">
                 <Mail className="size-5" strokeWidth={1.75} aria-hidden="true" />
                 {t.emailMe}
               </a>
               {cv && (
-                <a href={cv} target="_blank" rel="noreferrer" className="btn min-h-14 border-[1.5px] border-on-mint px-7 text-[17px] text-on-mint hover:bg-on-mint/10">
+                <a href={cv} target="_blank" rel="noreferrer" className="btn min-h-14 border border-forest-3/60 px-7 text-[17px] text-paper hover:border-forest-3">
                   {t.downloadCv}
                   <ArrowDown className="nudge-down size-5" strokeWidth={1.75} aria-hidden="true" />
                 </a>
@@ -95,7 +95,7 @@ export default function Closing() {
             <a
               href={`mailto:${personalInfo.email}`}
               dir="ltr"
-              className="mt-9 inline-block max-w-full font-mono text-[clamp(15px,1.9vw,24px)] break-all text-on-mint underline decoration-1 underline-offset-8"
+              className="mt-9 inline-block max-w-full font-mono text-[clamp(15px,1.9vw,24px)] break-all text-paper underline decoration-forest-3 decoration-1 underline-offset-8"
             >
               {personalInfo.email}
             </a>
@@ -106,7 +106,7 @@ export default function Closing() {
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn min-h-11 border border-[rgba(6,20,14,0.35)] px-4 text-[15px] text-on-mint hover:bg-on-mint/10"
+                    className="btn min-h-11 border border-[rgba(255,255,255,0.2)] px-4 text-[15px] text-paper hover:bg-white/5"
                   >
                     <Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />
                     {label}
@@ -115,11 +115,11 @@ export default function Closing() {
               ))}
             </ul>
           </div>
-          <div className="min-w-0 rounded-[22px] bg-[rgba(255,255,255,0.22)] p-6 sm:p-8 lg:self-end">
+          <div data-reveal className="min-w-0 rounded-[22px] bg-[rgba(0,0,0,0.18)] p-6 sm:p-8 lg:self-end">
             <MessageForm />
           </div>
         </div>
-        <div className="ledger mt-16 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-[rgba(6,20,14,0.25)] pt-6 !text-forest">
+        <div className="ledger mt-16 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-[rgba(255,255,255,0.14)] pt-6 !text-forest-3">
           <span>{t.location}</span>
           {count !== null && <span>{t.visitors(count.toLocaleString(language === "ar" ? "ar-u-nu-latn" : "en"))}</span>}
           <bdi dir="ltr">© {new Date().getFullYear()} ahmadalhariri.dev</bdi>

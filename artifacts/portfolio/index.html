@@ -30,10 +30,23 @@
       type="font/woff2"
       crossorigin
     />
+    <script>
+      try {
+        if (localStorage.getItem("portfolio_theme") === "light") {
+          document.documentElement.classList.add("light");
+          document.querySelector('meta[name="theme-color"]').content = "#f5f3ee";
+        }
+      } catch {}
+    </script>
     <style>
       html {
         background: #0e0f0d;
         color: #f2f2f2;
+      }
+      html.light,
+      html.light .splash {
+        background: #f5f3ee;
+        color: #16181a;
       }
       body {
         margin: 0;

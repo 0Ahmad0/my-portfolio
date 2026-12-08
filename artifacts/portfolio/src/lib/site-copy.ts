@@ -11,6 +11,7 @@ export const siteCopy = {
     closeMenu: "إغلاق القائمة",
     switchLang: "English",
     switchLangShort: "EN",
+    lightMode: "الوضع الفاتح",
     eyebrow: ["مهندس برمجيات", "درعا، سوريا", "متاح لمشاريع ووظائف"],
     heroLines: ["أبني تطبيقات", "يستعملها الناس", "كل يوم"],
     heroLead:
@@ -92,6 +93,7 @@ export const siteCopy = {
     closeMenu: "Close menu",
     switchLang: "العربية",
     switchLangShort: "ع",
+    lightMode: "Light mode",
     eyebrow: ["Software engineer", "Daraa, Syria", "Open to projects and roles"],
     heroLines: ["I build apps", "people use", "every day"],
     heroLead:

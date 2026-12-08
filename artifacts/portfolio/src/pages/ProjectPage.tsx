@@ -6,8 +6,10 @@ import { descriptionBlocks, isInProgress, pick, projectHref, projectImages, proj
 import SiteHeader from "@/components/site/SiteHeader";
 import Closing from "@/components/site/Closing";
 import Shot from "@/components/site/Shot";
+import PhoneRow from "@/components/site/PhoneRow";
 import Loader from "@/components/Loader";
 import { useSite } from "@/components/site/useSite";
+import Stack from "@/components/site/Stack";
 
 export default function ProjectPage() {
   const { slug = "" } = useParams<{ slug: string }>();
@@ -111,7 +113,7 @@ function Case({ project, next, review }: { project: Project; next?: Project; rev
               <dd>{t.platforms[project.category] ?? project.category}</dd>
               <dt className="text-fg-3">{t.stack}</dt>
               <dd>
-                <span className="stack leading-relaxed">{project.tags.join(" · ")}</span>
+                <Stack tags={project.tags} className="leading-relaxed" />
               </dd>
             </dl>
             {links.length > 0 && (
@@ -244,15 +246,3 @@ function Case({ project, next, review }: { project: Project; next?: Project; rev
   );
 }
 
-function PhoneRow({ images, title, priority }: { images: string[]; title: string; priority?: boolean }) {
-  const { t } = useSite();
-  return (
-    <div className="flex items-start justify-center gap-[clamp(12px,3vw,40px)] rounded-[18px] bg-ink-1 px-4 py-10 sm:py-14">
-      {images.map((src, i) => (
-        <div key={src} className="w-[min(30%,260px)]" style={{ marginTop: i === 1 ? 0 : "6%" }}>
-          <Shot src={src} alt={t.imageOf(title, i + 1)} sizes="(min-width: 1024px) 260px, 30vw" className="phone" fallbackAspect="9 / 19.5" priority={priority && i === 1} badge={false} />
-        </div>
-      ))}
-    </div>
-  );
-}

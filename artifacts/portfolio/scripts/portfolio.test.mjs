@@ -59,3 +59,10 @@ test("experience sorts newest first and project slugs are URL-safe", async () =>
   assert.equal(blocks[0].text, "Intro line.");
   assert.deepEqual(blocks[1], { heading: "Key Features:", items: ["One", "Two"] });
 });
+
+test("review countries keep their flag and follow the page language", async () => {
+  const { countryLabel } = await import("../src/lib/countries.ts");
+  assert.equal(countryLabel("السعودية🇸🇦", "en"), "🇸🇦 Saudi Arabia");
+  assert.equal(countryLabel("SY", "ar"), "🇸🇾 سوريا");
+  assert.equal(countryLabel("Atlantis", "en"), "Atlantis");
+});

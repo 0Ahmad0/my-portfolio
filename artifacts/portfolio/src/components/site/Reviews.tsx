@@ -1,7 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Star, X } from "lucide-react";
 import type { Testimonial } from "@/contexts/portfolio-data";
-import { countryName } from "@/lib/countries";
+import { countryLabel } from "@/lib/countries";
 import { pick } from "@/lib/projects";
 import { useSite } from "./useSite";
 
@@ -17,12 +17,13 @@ function Stars({ value }: { value: number }) {
 }
 
 function Byline({ review }: { review: Testimonial }) {
-  const { ar } = useSite();
+  const { ar, language } = useSite();
   const company = pick(ar, review.company, review.companyAr);
   return (
     <>
       {pick(ar, review.name, review.nameAr)} · {pick(ar, review.role, review.roleAr)}
       {company && !pick(ar, review.role, review.roleAr).includes(company) ? `، ${company}` : ""}
+      {review.countryCode && <span className="mt-1.5 block">{countryLabel(review.countryCode, language)}</span>}
     </>
   );
 }
@@ -32,13 +33,13 @@ export default function Reviews({ shown, all, average }: { shown: Testimonial[];
   if (!all.length) return null;
   return (
     <section id="reviews" className="wrap py-20 sm:py-24">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <div data-reveal className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <h2 className="display text-[clamp(30px,3.8vw,50px)]">{t.reviewsTitle}</h2>
         <p className="ledger">{t.reviewsCount(all.length, average)}</p>
       </div>
       <div className="grid gap-5 md:grid-cols-2 md:gap-7">
         {shown.map((r) => (
-          <figure key={r.id} className="flex flex-col rounded-[18px] bg-ink-1 p-6 sm:p-9">
+          <figure key={r.id} data-reveal className="flex flex-col rounded-[18px] bg-ink-1 p-6 sm:p-9">
             <Stars value={r.rating} />
             <blockquote className="mt-4 font-display text-[clamp(18px,1.75vw,23px)] leading-[1.75] font-medium">
               «{pick(ar, r.text, r.textAr).trim()}»
@@ -68,10 +69,7 @@ export default function Reviews({ shown, all, average }: { shown: Testimonial[];
               <ul className="overflow-y-auto overscroll-contain px-6 sm:px-8">
                 {all.map((r) => (
                   <li key={r.id} className="border-b border-line py-6 last:border-0">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Stars value={r.rating} />
-                      {r.countryCode && <span className="ledger">{countryName(r.countryCode, language).replace(/[\u{1F1E6}-\u{1F1FF}]/gu, "").trim()}</span>}
-                    </div>
+                    <Stars value={r.rating} />
                     <p className="mt-3 text-[16px] leading-[1.9] whitespace-pre-line">{pick(ar, r.text, r.textAr).trim()}</p>
                     <p className="mt-3 text-sm text-fg-3">
                       <Byline review={r} />

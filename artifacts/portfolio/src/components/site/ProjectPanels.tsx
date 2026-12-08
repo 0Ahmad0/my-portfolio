@@ -7,6 +7,7 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { pick, projectHref, showcase, summary } from "@/lib/projects";
 import Shot from "./Shot";
 import { useSite } from "./useSite";
+import Stack from "./Stack";
 
 /* Panel grounds rotate so each project reads as its own sheet: dark, paper, warm dark. */
 const GROUNDS = [
@@ -112,7 +113,7 @@ function Panel({ project, review, index, total, ground, panelRef, scrollY, bound
   const live = project.liveUrl || project.androidUrl || project.iosUrl;
 
   return (
-    <section ref={panelRef} className="panel" style={{ background: ground.bg, color: ground.fg }} aria-labelledby={`p-${project.id}`}>
+    <section ref={panelRef} className={`panel ${ground.light ? "" : "on-dark"}`} style={{ background: ground.bg, color: ground.fg }} aria-labelledby={`p-${project.id}`}>
       <m.div style={reduced ? undefined : { scale }} className="w-full origin-top py-8 will-change-transform sm:py-16">
         <div className="wrap grid items-center gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)]">
           <div className="min-w-0">
@@ -120,7 +121,7 @@ function Panel({ project, review, index, total, ground, panelRef, scrollY, bound
               <bdi dir="ltr">
                 {String(index).padStart(2, "0")} / {String(total).padStart(2, "0")}
               </bdi>
-              <span className="stack">{project.tags.slice(0, 3).join(" · ")}</span>
+              <Stack tags={project.tags.slice(0, 3)} />
             </div>
             <h2
               id={`p-${project.id}`}
@@ -132,7 +133,7 @@ function Panel({ project, review, index, total, ground, panelRef, scrollY, bound
               {summary(pick(ar, project.description, project.descriptionAr))}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href={projectHref(project)} className={`btn ${ground.light ? "bg-ink text-fg hover:bg-ink-2" : "btn-light"}`}>
+              <Link href={projectHref(project)} className={`btn ${ground.light ? "bg-[#141613] text-[#edebe4] hover:bg-black" : "btn-light"}`}>
                 {t.projectDetails}
                 <ArrowRight className="nudge flip-rtl size-[18px]" strokeWidth={2} aria-hidden="true" />
               </Link>

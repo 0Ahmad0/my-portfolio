@@ -7,7 +7,7 @@ export default function Experience({ jobs }: { jobs: Job[] }) {
   if (!jobs.length) return null;
   return (
     <section id="experience" className="wrap py-16 sm:py-20">
-      <h2 className="display mb-9 text-[clamp(30px,3.8vw,50px)]">{t.experienceTitle}</h2>
+      <h2 data-reveal className="display mb-9 text-[clamp(30px,3.8vw,50px)]">{t.experienceTitle}</h2>
       <ol className="border-b border-line">
         {jobs.map((job) => {
           const lines = pick(ar, job.description, job.descriptionAr)
@@ -15,7 +15,7 @@ export default function Experience({ jobs }: { jobs: Job[] }) {
             .map((l) => l.trim())
             .filter(Boolean);
           return (
-            <li key={job.id} className="grid gap-x-10 gap-y-2 border-t border-line py-7 md:grid-cols-[200px_minmax(0,1fr)]">
+            <li key={job.id} data-reveal className="grid gap-x-10 gap-y-2 border-t border-line py-7 md:grid-cols-[200px_minmax(0,1fr)]">
               <p className="ledger pt-1">
                 <bdi dir={ar ? "rtl" : "ltr"}>{formatPeriod(job.period, ar)}</bdi>
               </p>
