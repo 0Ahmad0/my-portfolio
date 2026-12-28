@@ -43,7 +43,7 @@ Under the hood
    'Web',
    array['React', 'Supabase', 'PostgreSQL', 'Flutter']::text[],
    '/projects/sanad/banner.webp',
-   array['/projects/sanad/banner.webp']::text[],
+   array['/projects/sanad/splash.webp', '/projects/sanad/welcome.webp', '/projects/sanad/home.webp', '/projects/sanad/honor.webp', '/projects/sanad/transactions.webp', '/projects/sanad/login.webp', '/projects/sanad/activate.webp', '/projects/sanad/register.webp', '/projects/sanad/profile.webp', '/projects/sanad/banner.webp']::text[],
    'https://sanad-daraa.netlify.app',
    'https://github.com/0Ahmad0/sanad-app',
    'Sole developer: web portal, database and the Android app',
