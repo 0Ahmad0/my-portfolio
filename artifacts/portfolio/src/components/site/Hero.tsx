@@ -14,9 +14,9 @@ type HeroProps = {
 
 /** Phones fanned behind the headline: real screens from shipped apps. */
 const FAN = [
-  "absolute w-[46%] top-[12%] end-0 [--r:-8deg]",
-  "absolute w-[52%] top-0 start-[24%] z-[2] [--r:0deg]",
-  "absolute w-[46%] top-[15%] start-0 [--r:8deg]",
+  "absolute w-[46%] top-[12%] end-0 [--r:-8deg] [--sx:36%]",
+  "absolute w-[52%] top-0 start-[24%] z-[2] [--r:0deg] [--sy:-3%]",
+  "absolute w-[46%] top-[15%] start-0 [--r:8deg] [--sx:-36%]",
 ];
 
 export default function Hero({ phones, projectCount, reviewCount, averageRating }: HeroProps) {
@@ -111,51 +111,49 @@ function Stat({ value, label, title }: { value: string; label: string; title?: s
 }
 
 type Phone = { src: string; alt: string };
-const HOLD_MS = 6500;
+const SPREAD_MS = 3400; // a new set arrives spread apart, so each screen can be seen
+const STACK_MS = 3600; // then the phones gather into the fan
 const LEAVE_MS = 850;
 const SIZES = "(min-width: 1024px) 230px, 150px";
+type Phase = "spread" | "stacked" | "leaving";
+const NEXT: Record<Phase, Phase> = { spread: "stacked", stacked: "leaving", leaving: "spread" };
+const WAIT: Record<Phase, number> = { spread: SPREAD_MS, stacked: STACK_MS, leaving: LEAVE_MS };
 
 /**
- * Three phones shown as a set. Every HOLD_MS the whole set, frames included,
- * sinks away one phone after another and the next set rises in its place.
+ * Three phones shown as a set: they rise spread apart, glide together into a
+ * fan, then sink away one after another while the next set loads unseen.
  */
 function HeroPhones({ phones }: { phones: Phone[] }) {
   const reduced = useReducedMotion();
   const sets = Math.floor(phones.length / 3);
   const cycling = !reduced && sets > 1;
   const [set, setSet] = useState(0);
-  const [leaving, setLeaving] = useState(false);
+  const [phase, setPhase] = useState<Phase>("spread");
   const [wait, setWait] = useState(0);
   useEffect(() => {
     if (!cycling) return;
-    const id = window.setTimeout(
-      () => {
-        if (leaving) {
-          setSet((n) => (n + 1) % sets);
-          setLeaving(false);
-        } else if (document.hidden) {
-          setWait((n) => n + 1); // try again later rather than change sets nobody sees
-        } else {
-          setLeaving(true);
-        }
-      },
-      leaving ? LEAVE_MS : HOLD_MS,
-    );
+    const id = window.setTimeout(() => {
+      if (phase === "stacked" && document.hidden) return setWait((n) => n + 1); // nobody is watching
+      if (phase === "leaving") setSet((n) => (n + 1) % sets);
+      setPhase(NEXT[phase]);
+    }, WAIT[phase]);
     return () => window.clearTimeout(id);
-  }, [cycling, leaving, sets, wait]);
+  }, [cycling, phase, sets, wait]);
+  const leaving = phase === "leaving";
   const at = (n: number, i: number) => phones[(n % Math.max(sets, 1)) * 3 + i];
   return (
     <div aria-hidden="true" className="relative mx-auto aspect-[1/1.12] w-[88%] max-w-[380px] lg:w-full lg:max-w-none">
       {FAN.map((fan, i) => {
         const phone = at(set, i);
         const delay = leaving ? i * 90 : set === 0 ? 120 + i * 90 : i * 120;
+        const state = !cycling ? "" : phase === "spread" ? " is-spread" : leaving ? " is-leaving" : "";
         return (
           <div
             key={`${set}-${i}`}
-            className={`${fan} hero-phone${set > 0 ? " is-back" : ""}${leaving ? " is-leaving" : ""}`}
+            className={`${fan} hero-phone${set > 0 ? " is-back" : ""}${state}`}
             style={{ animationDelay: `${delay}ms` }}
           >
-            <span className="phone">
+            <span className="phone has-cam">
               <span className="device-screen hero-screens">
                 <ResponsiveImage
                   src={phone.src}
