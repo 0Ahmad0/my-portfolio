@@ -19,7 +19,9 @@ export function arrangeProjects(projects: Project[]) {
 export function heroPhones(projects: Project[], perProject = 3, max = 15) {
   const lists = projects.map((p) =>
     projectImages(p)
-      .filter((s) => shapeOf(s) === "portrait")
+      // Only screenshots shipped with the site: several database images are store
+      // graphics that already contain a phone, which looks wrong inside the frame.
+      .filter((s) => s.startsWith("/projects/") && shapeOf(s) === "portrait")
       .slice(0, perProject)
       .map((src) => ({ src, alt: p.title })),
   );
