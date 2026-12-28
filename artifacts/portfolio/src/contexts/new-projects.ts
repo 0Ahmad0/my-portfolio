@@ -208,6 +208,7 @@ All content lives in JSON validated at build time, so a missing field fails the 
     tags: ["Astro", "Flutter", "Riverpod", "TypeScript"],
     imageUrl: "/projects/wajhni/hero.webp",
     images: ["/projects/wajhni/hero.webp"],
+    liveUrl: "https://0ahmad0.github.io/Wajhni-Platform/",
     description: `A working-capital financing platform for small and medium businesses in Saudi Arabia, built for a Saudi client as a website and a mobile app.
 
 The website
@@ -253,8 +254,16 @@ The mobile app (Android and iOS)
     titleAr: "رَمل",
     category: "Mobile",
     tags: ["Kotlin", "Jetpack Compose", "Hilt", "Room"],
-    imageUrl: "",
-    images: [],
+    imageUrl: "/projects/raml/focus.webp",
+    images: [
+      "/projects/raml/focus.webp",
+      "/projects/raml/coral.webp",
+      "/projects/raml/pearl.webp",
+      "/projects/raml/sounds.webp",
+      "/projects/raml/settings.webp",
+      "/projects/raml/break.webp",
+      "/projects/raml/stats.webp",
+    ],
     description: `An hourglass focus timer where every grain of sand is simulated. Raml is a Pomodoro timer built around a real object: a blown-glass hourglass on a turned-wood frame.
 
 How it feels

@@ -876,5 +876,124 @@
       "width": 960,
       "height": 600
     }
+  ],
+  "/projects/raml/focus.webp": [
+    {
+      "src": "/images/5c67ad6c9710-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/5c67ad6c9710-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/5c67ad6c9710-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/raml/coral.webp": [
+    {
+      "src": "/images/09fb1c2083bb-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/09fb1c2083bb-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/09fb1c2083bb-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/raml/pearl.webp": [
+    {
+      "src": "/images/c222c5731504-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/c222c5731504-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/c222c5731504-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/raml/sounds.webp": [
+    {
+      "src": "/images/d30573c38a23-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/d30573c38a23-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/d30573c38a23-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/raml/settings.webp": [
+    {
+      "src": "/images/6ffa44f5804e-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/6ffa44f5804e-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/6ffa44f5804e-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/raml/break.webp": [
+    {
+      "src": "/images/0cb637d8c94e-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/0cb637d8c94e-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/0cb637d8c94e-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/raml/stats.webp": [
+    {
+      "src": "/images/6ff1c3f3287d-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/6ff1c3f3287d-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/6ff1c3f3287d-960.webp",
+      "width": 960,
+      "height": 1909
+    }
   ]
 }
