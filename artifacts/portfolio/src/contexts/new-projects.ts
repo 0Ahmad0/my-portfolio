@@ -256,13 +256,13 @@ The mobile app (Android and iOS)
     tags: ["Kotlin", "Jetpack Compose", "Hilt", "Room"],
     imageUrl: "/projects/raml/focus.webp",
     images: [
-      "/projects/raml/focus.webp",
-      "/projects/raml/coral.webp",
-      "/projects/raml/pearl.webp",
-      "/projects/raml/sounds.webp",
-      "/projects/raml/settings.webp",
-      "/projects/raml/break.webp",
       "/projects/raml/stats.webp",
+      "/projects/raml/focus.webp",
+      "/projects/raml/sounds.webp",
+      "/projects/raml/coral.webp",
+      "/projects/raml/settings.webp",
+      "/projects/raml/pearl.webp",
+      "/projects/raml/break.webp",
     ],
     description: `An hourglass focus timer where every grain of sand is simulated. Raml is a Pomodoro timer built around a real object: a blown-glass hourglass on a turned-wood frame.
 

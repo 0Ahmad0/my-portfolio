@@ -245,7 +245,7 @@ Jetpack Compose وHilt وRoom وDataStore وMedia3 وNavigation 3، في بنا�
    'Mobile',
    array['Kotlin', 'Jetpack Compose', 'Hilt', 'Room']::text[],
    '/projects/raml/focus.webp',
-   array['/projects/raml/focus.webp', '/projects/raml/coral.webp', '/projects/raml/pearl.webp', '/projects/raml/sounds.webp', '/projects/raml/settings.webp', '/projects/raml/break.webp', '/projects/raml/stats.webp']::text[],
+   array['/projects/raml/stats.webp', '/projects/raml/focus.webp', '/projects/raml/sounds.webp', '/projects/raml/coral.webp', '/projects/raml/settings.webp', '/projects/raml/pearl.webp', '/projects/raml/break.webp']::text[],
    '',
    '',
    'Solo: idea, physics, sound design and the Android app',
