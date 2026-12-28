@@ -1,7 +1,8 @@
+import { useEffect, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import { useVisitorCount } from "@/hooks/use-visitor-count";
-import Shot from "./Shot";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useSite } from "./useSite";
 
 type HeroProps = {
@@ -66,15 +67,7 @@ export default function Hero({ phones, projectCount, reviewCount, averageRating 
             </a>
           </div>
         </div>
-        {phones.length >= 3 && (
-          <div aria-hidden="true" className="relative mx-auto aspect-[1/1.12] w-[88%] max-w-[380px] lg:w-full lg:max-w-none">
-            {phones.slice(0, 3).map((phone, i) => (
-              <div key={phone.src} className={`${FAN[i]} hero-phone`} style={{ animationDelay: `${120 + i * 90}ms` }}>
-                <Shot src={phone.src} alt="" sizes="(min-width: 1024px) 230px, 150px" className="phone" priority={i === 1} zoomable={false} />
-              </div>
-            ))}
-          </div>
-        )}
+        {phones.length >= 3 && <HeroPhones phones={phones} />}
       </section>
 
       <div className="wrap mt-10 lg:mt-9">
@@ -114,5 +107,68 @@ function Stat({ value, label, title }: { value: string; label: string; title?: s
         <bdi dir="ltr">{value}</bdi>
       </dd>
     </div>
+  );
+}
+
+type Phone = { src: string; alt: string };
+const TURN_MS = 1500;
+
+/**
+ * Three phones that take turns showing the next screen from the pool, one phone
+ * every TURN_MS, so each changes about every 4.5s and never all at once.
+ */
+function HeroPhones({ phones }: { phones: Phone[] }) {
+  const reduced = useReducedMotion();
+  const cycling = !reduced && phones.length > 3;
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    if (!cycling) return;
+    const id = window.setInterval(() => {
+      if (!document.hidden) setTick((t) => t + 1);
+    }, TURN_MS);
+    return () => window.clearInterval(id);
+  }, [cycling]);
+  return (
+    <div aria-hidden="true" className="relative mx-auto aspect-[1/1.12] w-[88%] max-w-[380px] lg:w-full lg:max-w-none">
+      {FAN.map((fan, slot) => {
+        // Slot k moves on ticks k+1, k+4, k+7...; its screens are pool[k], pool[k+3], ...
+        const turns = Math.floor((tick - slot + 2) / 3);
+        const at = (n: number) => phones[(slot + 3 * n) % phones.length];
+        return (
+          <div key={slot} className={`${fan} hero-phone`} style={{ animationDelay: `${120 + slot * 90}ms` }}>
+            <HeroScreen
+              prev={turns > 0 ? at(turns - 1) : undefined}
+              cur={at(turns)}
+              next={cycling ? at(turns + 1) : undefined}
+              priority={slot === 1}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** The screen fades in over the one before it; the next one waits unseen so it is already loaded. */
+function HeroScreen({ prev, cur, next, priority }: { prev?: Phone; cur: Phone; next?: Phone; priority: boolean }) {
+  const layers = new Map<string, string>();
+  for (const [shot, role] of [[cur, "is-cur"], [prev, "is-prev"], [next, "is-next"]] as const) {
+    if (shot && !layers.has(shot.src)) layers.set(shot.src, role);
+  }
+  return (
+    <span className="phone">
+      <span className="device-screen hero-screens">
+        {[...layers].map(([src, role]) => (
+          <ResponsiveImage
+            key={src}
+            src={src}
+            alt=""
+            sizes="(min-width: 1024px) 230px, 150px"
+            className={`hero-screen ${role}`}
+            {...(priority && role === "is-cur" ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+          />
+        ))}
+      </span>
+    </span>
   );
 }

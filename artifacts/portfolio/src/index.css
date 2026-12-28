@@ -519,6 +519,38 @@ main[id] {
 .hero-phone {
   transform: rotate(var(--r));
 }
+/* Hero phones change screens in turn (components/site/Hero.tsx). All share one
+   screen shape so a swap never resizes the phone. */
+.hero-screens {
+  position: relative;
+  aspect-ratio: 1185 / 2356;
+  overflow: hidden;
+}
+.hero-screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.hero-screen.is-next {
+  opacity: 0;
+}
+.hero-screen.is-cur {
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-screen.is-cur {
+    animation: screen-in 0.9s var(--ease-out-quint) both;
+  }
+}
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
 /* Held behind the intro curtain, then played as it lifts. */
 html:not(.ready) .hero-line,
 html:not(.ready) .hero-phone {

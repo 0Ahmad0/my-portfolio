@@ -1012,5 +1012,234 @@
       "width": 960,
       "height": 384
     }
+  ],
+  "/projects/khamseen/challenge.webp": [
+    {
+      "src": "/images/4fe0b86f5f66-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/4fe0b86f5f66-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/4fe0b86f5f66-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/duel.webp": [
+    {
+      "src": "/images/67fb0c116898-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/67fb0c116898-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/67fb0c116898-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/exam.webp": [
+    {
+      "src": "/images/1d73e6776d3f-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/1d73e6776d3f-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/1d73e6776d3f-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/explain.webp": [
+    {
+      "src": "/images/ff2e85d0f0be-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/ff2e85d0f0be-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/ff2e85d0f0be-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/heroes.webp": [
+    {
+      "src": "/images/9aed71cfd47f-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/9aed71cfd47f-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/9aed71cfd47f-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/home.webp": [
+    {
+      "src": "/images/6f663bf14777-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/6f663bf14777-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/6f663bf14777-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/mistakes.webp": [
+    {
+      "src": "/images/10e6206b7a18-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/10e6206b7a18-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/10e6206b7a18-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/race.webp": [
+    {
+      "src": "/images/cbc75b900f61-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/cbc75b900f61-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/cbc75b900f61-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/survival.webp": [
+    {
+      "src": "/images/bce5b78586ad-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/bce5b78586ad-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/bce5b78586ad-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/title.webp": [
+    {
+      "src": "/images/1da818084294-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/1da818084294-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/1da818084294-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/training.webp": [
+    {
+      "src": "/images/f7a55fc291d0-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/f7a55fc291d0-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/f7a55fc291d0-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/wajhni/app-contact.webp": [
+    {
+      "src": "/images/f0019e0333db-480.webp",
+      "width": 480,
+      "height": 972
+    }
+  ],
+  "/projects/wajhni/app-home.webp": [
+    {
+      "src": "/images/03f56a6c8927-480.webp",
+      "width": 480,
+      "height": 972
+    }
+  ],
+  "/projects/wajhni/app-how.webp": [
+    {
+      "src": "/images/55a41145465f-480.webp",
+      "width": 480,
+      "height": 972
+    }
+  ],
+  "/projects/wajhni/app-request.webp": [
+    {
+      "src": "/images/1379c14b2263-480.webp",
+      "width": 480,
+      "height": 972
+    }
+  ],
+  "/projects/wajhni/app-services.webp": [
+    {
+      "src": "/images/aab4ef9fdfef-480.webp",
+      "width": 480,
+      "height": 972
+    }
+  ],
+  "/projects/wajhni/app-steps.webp": [
+    {
+      "src": "/images/c32986d16f33-480.webp",
+      "width": 480,
+      "height": 972
+    }
   ]
 }

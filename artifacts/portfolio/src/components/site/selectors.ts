@@ -15,14 +15,19 @@ export function arrangeProjects(projects: Project[]) {
 }
 
 /** One real phone screen from each of three different apps, for the hero. */
-export function heroPhones(projects: Project[]) {
+/** Phone screens for the hero, taken in turns across projects so neighbours differ. */
+export function heroPhones(projects: Project[], perProject = 3, max = 15) {
+  const lists = projects.map((p) =>
+    projectImages(p)
+      .filter((s) => shapeOf(s) === "portrait")
+      .slice(0, perProject)
+      .map((src) => ({ src, alt: p.title })),
+  );
   const phones: { src: string; alt: string }[] = [];
-  for (const p of projects) {
-    const src = projectImages(p).find((s) => shapeOf(s) === "portrait");
-    if (src) phones.push({ src, alt: p.title });
-    if (phones.length === 3) break;
+  for (let round = 0; round < perProject; round++) {
+    for (const list of lists) if (list[round]) phones.push(list[round]);
   }
-  return phones;
+  return phones.slice(0, max);
 }
 
 export function averageRating(reviews: Testimonial[]) {

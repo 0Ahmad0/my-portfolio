@@ -44,7 +44,7 @@ Under the hood
    array['React', 'Supabase', 'PostgreSQL', 'Flutter']::text[],
    '/projects/sanad/banner.webp',
    array['/projects/sanad/banner.webp']::text[],
-   '',
+   'https://sanad-daraa.netlify.app',
    'https://github.com/0Ahmad0/sanad-app',
    'Sole developer: web portal, database and the Android app',
    'المطوّر الوحيد: البوابة، وقاعدة البيانات، وتطبيق أندرويد',
@@ -110,6 +110,7 @@ What''s inside
 • 985 exam-style questions, each with a short explanation of the rule behind the answer
 • A journey of 100 stations across four levels, from basic to past exam papers
 • Race, survival and a timed mock exam with a question grid and a score
+• Training by skill that names your weakest one, and a mistakes list that clears a question after two right answers in a row
 • Two players over one phone, each taking half the screen
 • Online duels against a friend, with an invite that rings their phone
 • A cast of 3D characters, with their own voices and music
@@ -121,6 +122,7 @@ The online duel runs on Supabase: anonymous sign-in, a Postgres game server with
 • 985 سؤالًا بأسلوب الامتحان، ولكل سؤال شرح قصير للقاعدة وراء الجواب
 • رحلة من 100 محطة على أربعة مستويات، من الأساسي حتى أسئلة الدورات السابقة
 • سباق، وبقاء، وامتحان تجريبي بوقت وشبكة أسئلة ونتيجة
+• تدريب حسب المهارة يسمّي أضعف مهارة عندك، وقائمة أخطاء يخرج منها السؤال بعد إجابتين صحيحتين متتاليتين
 • لاعبان على جوال واحد، لكلٍّ نصف الشاشة
 • تحدٍّ أونلاين مع صديق، بدعوة يرنّ لها جواله
 • شخصيات ثلاثية الأبعاد بأصواتها وموسيقاها
@@ -129,7 +131,7 @@ The online duel runs on Supabase: anonymous sign-in, a Postgres game server with
    'Mobile',
    array['Flutter', 'Supabase', 'Firebase', 'PostgreSQL']::text[],
    '/projects/khamseen/cast.webp',
-   array['/projects/khamseen/cast.webp']::text[],
+   array['/projects/khamseen/home.webp', '/projects/khamseen/duel.webp', '/projects/khamseen/training.webp', '/projects/khamseen/heroes.webp', '/projects/khamseen/challenge.webp', '/projects/khamseen/race.webp', '/projects/khamseen/survival.webp', '/projects/khamseen/explain.webp', '/projects/khamseen/exam.webp', '/projects/khamseen/mistakes.webp', '/projects/khamseen/title.webp', '/projects/khamseen/cast.webp']::text[],
    '',
    '',
    'Game design, content pipeline, Flutter app and the Supabase duel server',
@@ -243,7 +245,7 @@ The mobile app (Android and iOS)
    'Web',
    array['Astro', 'Flutter', 'Riverpod', 'TypeScript']::text[],
    '/projects/wajhni/hero.webp',
-   array['/projects/wajhni/hero.webp']::text[],
+   array['/projects/wajhni/app-home.webp', '/projects/wajhni/app-request.webp', '/projects/wajhni/app-services.webp', '/projects/wajhni/app-contact.webp', '/projects/wajhni/app-steps.webp', '/projects/wajhni/app-how.webp', '/projects/wajhni/hero.webp']::text[],
    'https://0ahmad0.github.io/Wajhni-Platform/',
    '',
    'Website and mobile app, from design to delivery',
