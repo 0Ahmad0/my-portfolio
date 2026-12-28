@@ -46,15 +46,34 @@ export const countryValue = (name: string, lang: string) => {
 const FLAG = /[\u{1F1E6}-\u{1F1FF}]/gu;
 const flagOf = (code: string) => String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0)));
 
-/** "السعودية🇸🇦" or "SA" → "🇸🇦 Saudi Arabia" in the page language; unknown text is kept as typed. */
-export const countryLabel = (value: string, lang: string) => {
+/** The ISO code behind a stored value ("السعودية🇸🇦", "SA"), or undefined for text we don't know. */
+export const countryCode = (value: string) => {
   const name = value.replace(FLAG, "").trim();
   const typed = name.toLowerCase();
   // Typed short forms ("السعودية") match the browser's long name ("المملكة العربية السعودية").
-  const code = /^[A-Z]{2}$/.test(name)
+  return /^[A-Z]{2}$/.test(name)
     ? name
     : typed.length > 2
       ? CODES.find((c) => ["ar", "en"].some((l) => countryName(c, l).toLowerCase().includes(typed)))
       : undefined;
+};
+
+/** "السعودية🇸🇦" or "SA" → "🇸🇦 Saudi Arabia" in the page language; unknown text is kept as typed. */
+export const countryLabel = (value: string, lang: string) => {
+  const code = countryCode(value);
   return code ? `${flagOf(code)} ${countryName(code, lang)}` : value.trim();
+};
+
+/** Flags drawn as SVG in public/flags (emoji flags show as letters on Windows). */
+const SVG_FLAGS = new Set(["AE", "BH", "JO", "KW", "OM", "QA", "SA", "SY"]);
+
+/** Country name and, where we have one, a small flag image for the review chip. */
+export const countryChip = (value: string, lang: string) => {
+  const code = countryCode(value);
+  if (!code) return { name: value.trim() };
+  return {
+    name: countryName(code, lang),
+    flag: SVG_FLAGS.has(code) ? `/flags/${code.toLowerCase()}.svg` : undefined,
+    emoji: SVG_FLAGS.has(code) ? undefined : flagOf(code),
+  };
 };

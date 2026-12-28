@@ -1,7 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Star, X } from "lucide-react";
 import type { Testimonial } from "@/contexts/portfolio-data";
-import { countryLabel } from "@/lib/countries";
+import { countryChip } from "@/lib/countries";
 import { pick } from "@/lib/projects";
 import { useSite } from "./useSite";
 
@@ -23,8 +23,23 @@ function Byline({ review }: { review: Testimonial }) {
     <>
       {pick(ar, review.name, review.nameAr)} · {pick(ar, review.role, review.roleAr)}
       {company && !pick(ar, review.role, review.roleAr).includes(company) ? `، ${company}` : ""}
-      {review.countryCode && <span className="mt-1.5 block">{countryLabel(review.countryCode, language)}</span>}
+      {review.countryCode && <Country value={review.countryCode} lang={language} />}
     </>
+  );
+}
+
+/** A small chip with the reviewer's flag and country, so the words stay the focus. */
+function Country({ value, lang }: { value: string; lang: string }) {
+  const { name, flag, emoji } = countryChip(value, lang);
+  return (
+    <span className="mt-2 flex w-fit items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-[13px] leading-6">
+      {flag ? (
+        <img src={flag} alt="" width={18} height={13} className="h-[13px] w-[18px] rounded-[2px] object-cover" loading="lazy" />
+      ) : (
+        emoji && <span aria-hidden="true">{emoji}</span>
+      )}
+      {name}
+    </span>
   );
 }
 

@@ -12,14 +12,14 @@ export const siteCopy = {
     switchLang: "English",
     switchLangShort: "EN",
     lightMode: "الوضع الفاتح",
-    eyebrow: ["مهندس برمجيات", "درعا، سوريا", "متاح لمشاريع ووظائف"],
+    eyebrow: ["مهندس برمجيات", "موبايل وويب وباك إند", "درعا، سوريا", "متاح لمشاريع ووظائف"],
     heroLines: ["أبني تطبيقات", "يستعملها الناس", "كل يوم"],
     heroLead:
-      "من دفتر ديون لمحل في الحارة، إلى بوابات حكومية في درعا. أكثر من خمس سنوات مع Flutter للموبايل، واليوم أبني للويب أيضًا بـReact وNext.js وSupabase.",
+      "من دفتر ديون لمحل في الحارة، إلى بوابات حكومية في درعا ومنصّات لعملاء في السعودية. أبني المنتج كاملًا: الموبايل بـFlutter وKotlin، والويب بـReact وNext.js وAstro، والخلفية بـSupabase وGo وNestJS.",
     seeWork: "استعرض أعمالي",
     getInTouch: "تواصل معي",
     stats: {
-      years: "سنوات مع Flutter",
+      years: "سنوات من بناء البرمجيات",
       projects: (n: number) => (n >= 3 && n <= 10 ? "مشاريع منشورة" : "مشروعًا منشورًا"),
       reviews: (n: number) => (n >= 3 && n <= 10 ? "آراء من عملاء وزملاء" : "رأيًا من عملاء وزملاء"),
       rating: (avg: string) => `متوسط التقييم ${avg} من 5`,
@@ -52,7 +52,7 @@ export const siteCopy = {
     certificates: "الشهادات",
     viewCertificate: "عرض الشهادة",
     closingTitle: "عندك مشروع؟",
-    closingLead: "أو تبحث عن مطوّر موبايل وويب لفريقك؟ راسلني مباشرة، أو اترك رسالة هنا.",
+    closingLead: "أو تبحث عن مهندس موبايل وويب وباك إند لفريقك؟ راسلني مباشرة، أو اترك رسالة هنا.",
     emailMe: "راسلني بالبريد",
     downloadCv: "حمّل سيرتي الذاتية",
     form: {
@@ -95,14 +95,14 @@ export const siteCopy = {
     switchLang: "العربية",
     switchLangShort: "ع",
     lightMode: "Light mode",
-    eyebrow: ["Software engineer", "Daraa, Syria", "Open to projects and roles"],
+    eyebrow: ["Software engineer", "Mobile, web and backend", "Daraa, Syria", "Open to projects and roles"],
     heroLines: ["I build apps", "people use", "every day"],
     heroLead:
-      "From a debt ledger for a neighbourhood shop to government portals in Daraa. Five years of Flutter on mobile, and today the web too, with React, Next.js and Supabase.",
+      "From a debt ledger for a neighbourhood shop to government portals in Daraa and platforms for clients in Saudi Arabia. I build the whole product: mobile with Flutter and Kotlin, the web with React, Next.js and Astro, and the backend with Supabase, Go and NestJS.",
     seeWork: "See my work",
     getInTouch: "Get in touch",
     stats: {
-      years: "years with Flutter",
+      years: "years building software",
       projects: (_n: number) => "published projects",
       reviews: (_n: number) => "reviews from clients and colleagues",
       rating: (avg: string) => `Average rating ${avg} / 5`,
@@ -135,7 +135,7 @@ export const siteCopy = {
     certificates: "Certificates",
     viewCertificate: "View certificate",
     closingTitle: "Have a project in mind?",
-    closingLead: "Or looking for a mobile and web developer for your team? Email me directly, or leave a message here.",
+    closingLead: "Or looking for a mobile, web and backend engineer for your team? Email me directly, or leave a message here.",
     emailMe: "Email me",
     downloadCv: "Download my CV",
     form: {

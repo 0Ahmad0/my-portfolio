@@ -355,14 +355,75 @@ body {
   border-radius: 14px;
   background: var(--color-ink-2);
 }
+/* Phone mockup around a real screen: a dark body with a lit edge and side
+   buttons. Nothing covers the screenshot itself. */
 .phone {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 3.4%;
+  border-radius: 15% / 7%;
+  background: linear-gradient(150deg, #3b3e38 0%, #121411 38%, #1d1f1b 70%, #3a3d37 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 4px #0b0c0a,
+    0 0 0 1px rgba(0, 0, 0, 0.55),
+    0 14px 28px rgba(0, 0, 0, 0.28),
+    0 44px 90px rgba(0, 0, 0, 0.45);
+}
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  width: 2.2%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2c2e2a, #4a4d46);
+}
+.phone::before {
+  inset-inline-end: -1.6%;
+  top: 24%;
+  height: 11%;
+}
+.phone::after {
+  inset-inline-start: -1.6%;
+  top: 17%;
+  height: 7%;
+}
+.device-screen {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12% / 5.5%;
-  border: 6px solid #232521;
-  background: #232521;
-  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+  border-radius: 11.5% / 5.4%;
+  background: #0b0c0a;
+}
+
+/* Browser window around a website screenshot. */
+.browser {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #1c1e1a;
+  padding-top: 30px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 30px 70px rgba(0, 0, 0, 0.35);
+  background-image:
+    radial-gradient(circle at 18px 15px, #ff5f57 0 5px, transparent 5.5px),
+    radial-gradient(circle at 36px 15px, #febc2e 0 5px, transparent 5.5px),
+    radial-gradient(circle at 54px 15px, #28c840 0 5px, transparent 5.5px);
+  background-repeat: no-repeat;
+}
+[dir="rtl"] .browser {
+  background-image:
+    radial-gradient(circle at calc(100% - 18px) 15px, #ff5f57 0 5px, transparent 5.5px),
+    radial-gradient(circle at calc(100% - 36px) 15px, #febc2e 0 5px, transparent 5.5px),
+    radial-gradient(circle at calc(100% - 54px) 15px, #28c840 0 5px, transparent 5.5px);
+}
+.window-screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-ink-2);
 }
 
 /* Stacked project panels. Each panel sticks to the top while the next one
@@ -479,14 +540,14 @@ html:not(.ready) .hero-phone {
 .panel-phone {
   width: min(31%, 21svh, 220px);
 }
-.panel-wide {
+.panel-wide .window-screen {
   object-fit: cover;
   object-position: 50% 0;
-  max-height: 56svh;
+  max-height: calc(56svh - 30px);
 }
 @media (max-width: 1023px) {
-  .panel-wide {
-    max-height: 34svh;
+  .panel-wide .window-screen {
+    max-height: calc(34svh - 30px);
   }
 }
 

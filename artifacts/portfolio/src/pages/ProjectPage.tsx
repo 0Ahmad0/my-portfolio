@@ -13,8 +13,8 @@ import Stack from "@/components/site/Stack";
 
 export default function ProjectPage() {
   const { slug = "" } = useParams<{ slug: string }>();
-  const { t, ar, isLoading, projects, siteTestimonials } = useSite();
-  const published = useMemo(() => projects.filter((p) => p.isPublished), [projects]);
+  const { t, ar, isLoading, siteProjects, siteTestimonials } = useSite();
+  const published = useMemo(() => siteProjects.filter((p) => p.isPublished), [siteProjects]);
   const index = published.findIndex((p) => projectSlug(p) === slug);
   const project = published[index];
 

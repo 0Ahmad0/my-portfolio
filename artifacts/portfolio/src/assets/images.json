@@ -706,5 +706,175 @@
       "width": 960,
       "height": 960
     }
+  ],
+  "/projects/mahjooz/home.webp": [
+    {
+      "src": "/images/21c9ef1f235f-480.webp",
+      "width": 480,
+      "height": 853
+    },
+    {
+      "src": "/images/21c9ef1f235f-640.webp",
+      "width": 640,
+      "height": 1138
+    },
+    {
+      "src": "/images/21c9ef1f235f-960.webp",
+      "width": 960,
+      "height": 1707
+    }
+  ],
+  "/projects/mahjooz/seats.webp": [
+    {
+      "src": "/images/ec2db8117f15-480.webp",
+      "width": 480,
+      "height": 853
+    },
+    {
+      "src": "/images/ec2db8117f15-640.webp",
+      "width": 640,
+      "height": 1138
+    },
+    {
+      "src": "/images/ec2db8117f15-960.webp",
+      "width": 960,
+      "height": 1707
+    }
+  ],
+  "/projects/mahjooz/ticket.webp": [
+    {
+      "src": "/images/d8e1052c725b-480.webp",
+      "width": 480,
+      "height": 853
+    },
+    {
+      "src": "/images/d8e1052c725b-640.webp",
+      "width": 640,
+      "height": 1138
+    },
+    {
+      "src": "/images/d8e1052c725b-960.webp",
+      "width": 960,
+      "height": 1707
+    }
+  ],
+  "/projects/mahjooz/booking.webp": [
+    {
+      "src": "/images/2668a1f991bd-480.webp",
+      "width": 480,
+      "height": 853
+    },
+    {
+      "src": "/images/2668a1f991bd-640.webp",
+      "width": 640,
+      "height": 1138
+    },
+    {
+      "src": "/images/2668a1f991bd-960.webp",
+      "width": 960,
+      "height": 1707
+    }
+  ],
+  "/projects/mahjooz/profile.webp": [
+    {
+      "src": "/images/858e0a5566dc-480.webp",
+      "width": 480,
+      "height": 853
+    },
+    {
+      "src": "/images/858e0a5566dc-640.webp",
+      "width": 640,
+      "height": 1138
+    },
+    {
+      "src": "/images/858e0a5566dc-960.webp",
+      "width": 960,
+      "height": 1707
+    }
+  ],
+  "/projects/khamseen/cast.webp": [
+    {
+      "src": "/images/cf13665c3ca9-480.webp",
+      "width": 480,
+      "height": 240
+    },
+    {
+      "src": "/images/cf13665c3ca9-640.webp",
+      "width": 640,
+      "height": 320
+    },
+    {
+      "src": "/images/cf13665c3ca9-960.webp",
+      "width": 960,
+      "height": 480
+    }
+  ],
+  "/projects/layali-aden/hero.webp": [
+    {
+      "src": "/images/386111d45f1d-480.webp",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "src": "/images/386111d45f1d-640.webp",
+      "width": 640,
+      "height": 400
+    },
+    {
+      "src": "/images/386111d45f1d-960.webp",
+      "width": 960,
+      "height": 600
+    }
+  ],
+  "/projects/layali-aden/menu.webp": [
+    {
+      "src": "/images/7804ae01c32e-480.webp",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "src": "/images/7804ae01c32e-640.webp",
+      "width": 640,
+      "height": 400
+    },
+    {
+      "src": "/images/7804ae01c32e-960.webp",
+      "width": 960,
+      "height": 600
+    }
+  ],
+  "/projects/nuqta/hero.webp": [
+    {
+      "src": "/images/f251be7a2843-480.webp",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "src": "/images/f251be7a2843-640.webp",
+      "width": 640,
+      "height": 400
+    },
+    {
+      "src": "/images/f251be7a2843-960.webp",
+      "width": 960,
+      "height": 600
+    }
+  ],
+  "/projects/wajhni/hero.webp": [
+    {
+      "src": "/images/4c10c00bd637-480.webp",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "src": "/images/4c10c00bd637-640.webp",
+      "width": 640,
+      "height": 400
+    },
+    {
+      "src": "/images/4c10c00bd637-960.webp",
+      "width": 960,
+      "height": 600
+    }
   ]
 }

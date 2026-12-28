@@ -36,6 +36,8 @@ import {
   projectPayload,
   testimonialPayload,
 } from "./portfolio-data";
+import { newProjects } from "./new-projects";
+import { projectSlug } from "@/lib/projects";
 
 export type {
   Certificate,
@@ -319,10 +321,13 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   };
 
   /* Public views: pinned first, rest shuffled on every page load. */
-  const siteProjects = useMemo(
-    () => displayOrder(projects, siteSettings.randomOrderEnabled),
-    [projects, siteSettings.randomOrderEnabled],
-  );
+  const siteProjects = useMemo(() => {
+    // Code-defined projects fill in until their migration adds the rows (see new-projects.ts).
+    const have = new Set(projects.map(projectSlug));
+    const merged = [...projects, ...newProjects.filter((p) => !have.has(projectSlug(p)))];
+    merged.sort((x, y) => (x.sortOrder ?? 0) - (y.sortOrder ?? 0));
+    return displayOrder(merged, siteSettings.randomOrderEnabled);
+  }, [projects, siteSettings.randomOrderEnabled]);
   const siteExperience = useMemo(
     () => displayOrder(experience, siteSettings.randomOrderEnabled),
     [experience, siteSettings.randomOrderEnabled],

@@ -20,7 +20,7 @@ export default function Portfolio() {
   const t = siteCopy[language];
 
   useEffect(() => {
-    document.title = ar ? "أحمد الحريري · مهندس برمجيات، موبايل وويب" : "Ahmad Alhariri · Software Engineer, Mobile & Web";
+    document.title = ar ? "أحمد الحريري · مهندس برمجيات، موبايل وويب وباك إند" : "Ahmad Alhariri · Software Engineer, Mobile, Web & Backend";
   }, [ar]);
 
   useEffect(() => {

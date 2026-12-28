@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
-import { LazyMotion, domAnimation, m, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { LazyMotion, domAnimation, m, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import type { Project, Testimonial } from "@/contexts/portfolio-data";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
@@ -85,6 +85,23 @@ export default function ProjectPanels({ projects, reviewFor, startIndex, total }
   );
 }
 
+const SPRING = { stiffness: 120, damping: 26, mass: 0.6 };
+
+/** Screens rise into place as their sheet slides in: the middle one first, the outer ones fanned and later. */
+function RisingPhone({ enter, order, reduced, wide, children }: { enter: MotionValue<number>; order: number; reduced: boolean; wide?: boolean; children: ReactNode }) {
+  const side = order === 0 ? 1 : order === 2 ? -1 : 0;
+  const y = useTransform(enter, [0, 1], [order === 1 ? 90 : 150, 0]);
+  const rotate = useTransform(enter, [0, 1], [side * 7, 0]);
+  return (
+    <m.div
+      className={wide ? "w-full" : "panel-phone"}
+      style={{ marginTop: order === 1 ? 0 : "8%", ...(reduced ? null : { y, rotate }) }}
+    >
+      {children}
+    </m.div>
+  );
+}
+
 type PanelProps = {
   project: Project;
   review?: Testimonial;
@@ -104,8 +121,20 @@ function Panel({ project, review, index, total, ground, panelRef, scrollY, bound
     if (!bound || last) return 0;
     return Math.min(1, Math.max(0, (y - bound.top) / bound.height));
   });
-  const scale = useTransform(progress, [0, 1], [1, 0.92]);
-  const shade = useTransform(progress, [0, 1], [0, 0.62]);
+  // A spring trails the scroll a little, so the sheets ease instead of tracking every wheel tick.
+  const eased = useSpring(progress, SPRING);
+  const scale = useTransform(eased, [0, 1], [1, 0.92]);
+  const shade = useTransform(eased, [0, 1], [0, 0.62]);
+  // 0 while the sheet is a screen below, 1 once it covers the screen.
+  const enter = useSpring(
+    useTransform(scrollY, (y) => {
+      if (!bound) return 1;
+      const h = window.innerHeight;
+      return Math.min(1, Math.max(0, (y - (bound.top - h)) / h));
+    }),
+    SPRING,
+  );
+  const copyY = useTransform(enter, [0, 1], [70, 0]);
 
   const title = pick(ar, project.title, project.titleAr);
   const { kind, images } = showcase(project);
@@ -116,7 +145,7 @@ function Panel({ project, review, index, total, ground, panelRef, scrollY, bound
     <section ref={panelRef} className={`panel ${ground.light ? "" : "on-dark"}`} style={{ background: ground.bg, color: ground.fg }} aria-labelledby={`p-${project.id}`}>
       <m.div style={reduced ? undefined : { scale }} className="w-full origin-top py-8 will-change-transform sm:py-16">
         <div className="wrap grid items-center gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)]">
-          <div className="min-w-0">
+          <m.div style={reduced ? undefined : { y: copyY }} className="min-w-0">
             <div className="ledger flex flex-wrap justify-between gap-x-4 gap-y-1" style={{ color: ground.meta }}>
               <bdi dir="ltr">
                 {String(index).padStart(2, "0")} / {String(total).padStart(2, "0")}
@@ -152,24 +181,26 @@ function Panel({ project, review, index, total, ground, panelRef, scrollY, bound
                 </figcaption>
               </figure>
             )}
-          </div>
+          </m.div>
           <div className="min-w-0">
             {kind === "phones" ? (
               <div className="flex items-start justify-center gap-[clamp(10px,2vw,22px)]">
                 {images.slice(0, 3).map((src, i) => (
-                  <div key={src} className="panel-phone" style={{ marginTop: i === 1 ? 0 : "8%" }}>
+                  <RisingPhone key={src} enter={enter} order={i} reduced={reduced}>
                     <Shot src={src} alt={t.imageOf(title, i + 1)} sizes="(min-width: 1024px) 220px, 30vw" className="phone" fallbackAspect="9 / 19.5" badge={false} />
-                  </div>
+                  </RisingPhone>
                 ))}
               </div>
             ) : (
               images[0] && (
-                <Shot
-                  src={images[0]}
-                  alt={t.imageOf(title, 1)}
-                  sizes="(min-width: 1320px) 700px, (min-width: 1024px) 54vw, 92vw"
-                  className="shot panel-wide shadow-[0_30px_70px_rgba(0,0,0,0.35)]"
-                />
+                <RisingPhone enter={enter} order={1} reduced={reduced} wide>
+                  <Shot
+                    src={images[0]}
+                    alt={t.imageOf(title, 1)}
+                    sizes="(min-width: 1320px) 700px, (min-width: 1024px) 54vw, 92vw"
+                    className="browser panel-wide"
+                  />
+                </RisingPhone>
               )
             )}
           </div>

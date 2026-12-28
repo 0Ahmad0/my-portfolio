@@ -25,15 +25,25 @@ export default function Shot({ src, alt, sizes, className = "shot", style, prior
   const { t } = useSite();
   const [open, setOpen] = useState(false);
   const known = imageSize(src);
-  const image = (
+  // Phone screens sit in a device frame and screenshots marked "browser" in a window frame.
+  const classes = className.split(" ");
+  const frame = classes.includes("phone") ? "device" : classes.includes("browser") ? "window" : undefined;
+  const picture = (
     <ResponsiveImage
       src={src}
       alt={alt}
       sizes={sizes}
-      className={className}
-      style={{ ...(known ? null : { aspectRatio: fallbackAspect, objectFit: "cover" }), ...style }}
+      className={frame ? `${frame}-screen` : className}
+      style={{ ...(known ? null : { aspectRatio: fallbackAspect, objectFit: "cover" }), ...(frame ? null : style) }}
       {...(priority ? { loading: "eager", fetchPriority: "high" } : {})}
     />
+  );
+  const image = frame ? (
+    <span className={className} style={style}>
+      {picture}
+    </span>
+  ) : (
+    picture
   );
   if (!zoomable) return image;
   return (
