@@ -37,6 +37,21 @@
           document.querySelector('meta[name="theme-color"]').content = "#f5f3ee";
         }
       } catch {}
+      // Arabic readers get the Arabic font files requested now, not after the CSS
+      // is parsed and the text laid out, so the page doesn't sit in a fallback font.
+      try {
+        if (localStorage.getItem("portfolio_lang") === "ar") {
+          for (const file of ["a92fbcb08bca", "6010e7fd0dce", "90aef64fea97"]) {
+            const link = document.createElement("link");
+            link.rel = "preload";
+            link.as = "font";
+            link.type = "font/woff2";
+            link.crossOrigin = "anonymous";
+            link.href = "/fonts/" + file + ".woff2";
+            document.head.appendChild(link);
+          }
+        }
+      } catch {}
     </script>
     <style>
       html {
