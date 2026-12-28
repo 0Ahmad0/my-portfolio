@@ -142,6 +142,7 @@ function Panel({ project, review, index, total, ground, panelRef, scrollY, bound
   const { kind, images } = showcase(project);
   const quote = review && pick(ar, review.text, review.textAr);
   const live = project.liveUrl || project.androidUrl || project.iosUrl;
+  const liveLabel = !project.liveUrl && project.androidUrl && !project.androidUrl.includes("play.google.com") ? t.downloadApp : t.visitLive;
   // Where scroll-linked motion is off (touch), each panel fades up as it arrives (useReveal).
   const reveal = reduced ? "" : undefined;
 
@@ -172,7 +173,7 @@ function Panel({ project, review, index, total, ground, panelRef, scrollY, bound
               </Link>
               {live && (
                 <a href={live} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold underline decoration-1 underline-offset-[6px]" style={{ color: ground.fg }}>
-                  {t.visitLive}
+                  {liveLabel}
                   <ExternalLink className="size-4" strokeWidth={1.75} aria-hidden="true" />
                 </a>
               )}

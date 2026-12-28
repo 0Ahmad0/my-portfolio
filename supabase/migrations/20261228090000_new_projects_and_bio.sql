@@ -1,10 +1,10 @@
--- Seven projects added or rewritten Dec 28, 2026 (Sanad replaces its in-progress row), and an About text that covers mobile, web
+-- Eight projects added or rewritten Dec 28, 2026 (Sanad replaces its in-progress row and its app gets a row of its own), and an About text that covers mobile, web
 -- and backend work. Apply by hand after 20261208120000 (it adds the columns
 -- used here). The text matches artifacts/portfolio/src/contexts/new-projects.ts;
 -- once this runs, that file can go. Screenshots are served from /projects/*.
 
 insert into portfolio_projects
-  (slug, status, is_published, sort_order, title, title_ar, description, description_ar, category, tags, image_url, images, live_url, github_url, role, role_ar, problem, problem_ar, decision, decision_ar)
+  (slug, status, is_published, sort_order, title, title_ar, description, description_ar, category, tags, image_url, images, live_url, android_url, github_url, role, role_ar, problem, problem_ar, decision, decision_ar)
 values
   ('sanad-web',
    'live',
@@ -12,7 +12,7 @@ values
    3,
    'Sanad',
    'سند',
-   'The digital gateway for Quranic study-circle paperwork at the Daraa Directorate of Awqaf. It turns ten paper forms into tracked, numbered, printable transactions, on the web and in an Android app.
+   'The digital gateway for Quranic study-circle paperwork at the Daraa Directorate of Awqaf. It turns ten paper forms into tracked, numbered, printable transactions. Its Android app is shown as a project of its own.
 
 What it does
 • Ten forms, from opening a circle to trips, competitions and complaints, each with its own fields
@@ -25,8 +25,8 @@ What it does
 Under the hood
 • React 19 and Supabase: PostgreSQL, Auth with two-factor sign-in, Storage and Realtime
 • Every permission enforced by Row Level Security in the database, with policy tests in CI
-• An Android app in Flutter for supervisors and citizens, with notifications, news, surveys and request tracking without an account',
-   'البوابة الرقمية لمعاملات الحلقات القرآنية في مديرية أوقاف درعا. تحوّل عشر استمارات ورقية إلى معاملات مرقّمة تُتابع وتُطبع، على الويب وفي تطبيق أندرويد.
+• A download page for the Android app, with one build for current phones and one for older phones',
+   'البوابة الرقمية لمعاملات الحلقات القرآنية في مديرية أوقاف درعا. تحوّل عشر استمارات ورقية إلى معاملات مرقّمة تُتابع وتُطبع. وتطبيق الأندرويد معروض كمشروع مستقل.
 
 ما تقدّمه
 • عشر استمارات، من افتتاح حلقة إلى الرحلات والمسابقات والشكاوى، لكلٍّ حقولها
@@ -39,19 +39,63 @@ Under the hood
 من الداخل
 • React 19 وSupabase: قاعدة PostgreSQL، ودخول بتحقق ثنائي، وتخزين، وتحديث لحظي
 • كل صلاحية مفروضة بـ Row Level Security داخل القاعدة، مع اختبارات للسياسات في CI
-• تطبيق أندرويد بـ Flutter للمشرفين والمواطنين، فيه إشعارات وأخبار واستبيانات وتتبّع طلب بلا حساب',
+• صفحة لتحميل تطبيق الأندرويد، بنسخة للجوالات الحديثة ونسخة للجوالات القديمة',
    'Web',
-   array['React', 'Supabase', 'PostgreSQL', 'Flutter']::text[],
-   '/projects/sanad/banner.webp',
-   array['/projects/sanad/splash.webp', '/projects/sanad/welcome.webp', '/projects/sanad/home.webp', '/projects/sanad/honor.webp', '/projects/sanad/transactions.webp', '/projects/sanad/login.webp', '/projects/sanad/activate.webp', '/projects/sanad/register.webp', '/projects/sanad/profile.webp', '/projects/sanad/banner.webp']::text[],
+   array['React', 'Supabase', 'PostgreSQL']::text[],
+   '/projects/sanad/web-welcome.webp',
+   array['/projects/sanad/web-welcome.webp', '/projects/sanad/web-app.webp', '/projects/sanad/banner.webp']::text[],
    'https://sanad-daraa.netlify.app',
-   'https://github.com/0Ahmad0/sanad-app',
-   'Sole developer: web portal, database and the Android app',
-   'المطوّر الوحيد: البوابة، وقاعدة البيانات، وتطبيق أندرويد',
+   '',
+   '',
+   'Sole developer: web portal and database',
+   'المطوّر الوحيد: البوابة وقاعدة البيانات',
    'Every activity, trip or new circle needed a paper form carried between the mosque, the sector supervisor and the department, with no way to know where a request stood.',
    'كل نشاط أو رحلة أو حلقة جديدة كان يحتاج استمارة ورقية تنتقل بين المسجد ومشرف القطاع والدائرة، دون أي طريقة لمعرفة أين وصل الطلب.',
    'One schema file per form feeds the creation form, the detail view and the printed letter, so adding a field changes all three at once.',
    'ملف واحد لكل استمارة يغذّي نموذج الإنشاء وعرض التفاصيل والكتاب المطبوع، فإضافة حقل تغيّر الثلاثة معًا.'),
+  ('sanad-app',
+   'live',
+   true,
+   3,
+   'Sanad app',
+   'تطبيق سند',
+   'The Android app of Sanad, the Quranic study-circle portal of the Daraa Directorate of Awqaf, for circle supervisors, women''s outreach supervisors and citizens. It installs straight from the portal, with no store.
+
+What it does
+• Submit a request and follow it until the decision
+• A notification on the phone when something new arrives
+• The directorate''s news and surveys in one place
+• Track a request by its reference number, with no account
+• Check a certificate by scanning its QR code, with no account
+
+Installing
+• A direct download from the portal, with one build for current 64-bit phones and one for older 32-bit phones
+• Android 7 or newer, and a new version installs over the old one',
+   'تطبيق الأندرويد لسند، بوابة معاملات الحلقات القرآنية في مديرية أوقاف درعا، لمشرفي الحلقات ومشرفات الدعوة النسائية والمواطنين. يُحمَّل مباشرة من البوابة، بلا متجر.
+
+ما يقدّمه
+• تقديم الطلب ومتابعة حالته حتى صدور القرار
+• إشعار على الجوال عند وصول جديد
+• أخبار المديرية واستبياناتها في مكان واحد
+• تتبّع طلب برقمه المرجعي، بلا حساب
+• التحقق من شهادة بمسح رمز QR، بلا حساب
+
+التثبيت
+• تحميل مباشر من البوابة، بنسخة للجوالات الحديثة 64-bit ونسخة للجوالات القديمة 32-bit
+• أندرويد 7 أو أحدث، والنسخة الجديدة تُثبَّت فوق القديمة',
+   'Mobile',
+   array['Flutter', 'Dart', 'Android']::text[],
+   '/projects/sanad/splash.webp',
+   array['/projects/sanad/splash.webp', '/projects/sanad/welcome.webp', '/projects/sanad/home.webp', '/projects/sanad/honor.webp', '/projects/sanad/transactions.webp', '/projects/sanad/login.webp', '/projects/sanad/activate.webp', '/projects/sanad/register.webp', '/projects/sanad/profile.webp']::text[],
+   '',
+   'https://sanad-daraa.netlify.app/app',
+   'https://github.com/0Ahmad0/sanad-app',
+   'Sole developer: the Flutter app, its releases and the download page',
+   'المطوّر الوحيد: تطبيق Flutter وإصداراته وصفحة التحميل',
+   'Supervisors and citizens follow their requests from their phones, many of them older Android phones, and the app had to reach them without a store listing.',
+   'المشرفون والمواطنون يتابعون طلباتهم من جوالاتهم، وكثير منها جوالات أندرويد قديمة، وكان على التطبيق أن يصلهم بلا متجر.',
+   'Two builds from one release, one for 64-bit phones and one for older 32-bit phones, linked from a download page on the portal that tells people which one to pick.',
+   'نسختان من إصدار واحد، واحدة لجوالات 64-bit وواحدة للجوالات القديمة 32-bit، على صفحة تحميل في البوابة تقول لكل شخص أيهما يختار.'),
   ('mahjooz',
    'live',
    true,
@@ -90,6 +134,7 @@ Built as a Flutter app with a Go and PostgreSQL server that enforces the same bo
    array['Flutter', 'Go', 'PostgreSQL', 'Dart']::text[],
    '/projects/mahjooz/seats.webp',
    array['/projects/mahjooz/home.webp', '/projects/mahjooz/seats.webp', '/projects/mahjooz/ticket.webp', '/projects/mahjooz/booking.webp', '/projects/mahjooz/profile.webp']::text[],
+   '',
    '',
    '',
    'Product, design and the whole build: Flutter app and Go server',
@@ -134,6 +179,7 @@ The online duel runs on Supabase: anonymous sign-in, a Postgres game server with
    array['/projects/khamseen/title.webp', '/projects/khamseen/exam.webp', '/projects/khamseen/survival.webp', '/projects/khamseen/home.webp', '/projects/khamseen/duel.webp', '/projects/khamseen/training.webp', '/projects/khamseen/heroes.webp', '/projects/khamseen/challenge.webp', '/projects/khamseen/race.webp', '/projects/khamseen/explain.webp', '/projects/khamseen/mistakes.webp', '/projects/khamseen/quiz.webp', '/projects/khamseen/race-question.webp', '/projects/khamseen/survival-intro.webp', '/projects/khamseen/survival-result.webp', '/projects/khamseen/wrong-explain.webp', '/projects/khamseen/rules.webp', '/projects/khamseen/daily.webp', '/projects/khamseen/exam-grid.webp', '/projects/khamseen/invite.webp', '/projects/khamseen/theme.webp', '/projects/khamseen/name.webp', '/projects/khamseen/language.webp', '/projects/khamseen/lantern.webp', '/projects/khamseen/settings.webp', '/projects/khamseen/cast.webp']::text[],
    '',
    '',
+   '',
    'Game design, content pipeline, Flutter app and the Supabase duel server',
    'تصميم اللعبة، وتجهيز الأسئلة، وتطبيق Flutter، وخادم التحدي على Supabase',
    'Students revise from photocopied notes of past questions: hundreds of pages, no explanations, and nothing that tells them which rules they keep getting wrong.',
@@ -169,6 +215,7 @@ The owner changes prices himself from a small admin page that saves straight to 
    '/projects/layali-aden/hero.webp',
    array['/projects/layali-aden/hero.webp', '/projects/layali-aden/menu.webp']::text[],
    'https://0ahmad0.github.io/layali-aden/',
+   '',
    'https://github.com/0Ahmad0/layali-aden',
    'Design, copy and development',
    'التصميم والنصوص والتطوير',
@@ -205,6 +252,7 @@ All content lives in JSON validated at build time, so a missing field fails the 
    '/projects/nuqta/hero.webp',
    array['/projects/nuqta/hero.webp']::text[],
    'https://0ahmad0.github.io/nuqta/',
+   '',
    'https://github.com/0Ahmad0/nuqta',
    'Part of the Nuqta team; designed and built the site',
    'عضو في فريق نُقطة، صمّمت الموقع وبنيته',
@@ -247,6 +295,7 @@ The mobile app (Android and iOS)
    '/projects/wajhni/hero.webp',
    array['/projects/wajhni/app-home.webp', '/projects/wajhni/app-request.webp', '/projects/wajhni/app-services.webp', '/projects/wajhni/app-contact.webp', '/projects/wajhni/app-steps.webp', '/projects/wajhni/app-how.webp', '/projects/wajhni/hero.webp']::text[],
    'https://0ahmad0.github.io/Wajhni-Platform/',
+   '',
    '',
    'Website and mobile app, from design to delivery',
    'الموقع وتطبيق الجوال، من التصميم حتى التسليم',
@@ -296,6 +345,7 @@ Jetpack Compose وHilt وRoom وDataStore وMedia3 وNavigation 3، في بنا�
    array['/projects/raml/stats.webp', '/projects/raml/focus.webp', '/projects/raml/sounds.webp', '/projects/raml/coral.webp', '/projects/raml/settings.webp', '/projects/raml/pearl.webp', '/projects/raml/break.webp']::text[],
    '',
    '',
+   '',
    'Solo: idea, physics, sound design and the Android app',
    'وحدي: الفكرة، والفيزياء، وتصميم الصوت، وتطبيق أندرويد',
    'Focus timers are a number counting down, easy to ignore. Raml makes time something you can see pile up and feel when you pick the phone up.',
@@ -315,6 +365,7 @@ on conflict (slug) do update set
   image_url = excluded.image_url,
   images = excluded.images,
   live_url = excluded.live_url,
+  android_url = excluded.android_url,
   github_url = excluded.github_url,
   role = excluded.role,
   role_ar = excluded.role_ar,

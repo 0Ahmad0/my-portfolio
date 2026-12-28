@@ -73,7 +73,8 @@ function Case({ project, next, review }: { project: Project; next?: Project; rev
   const links = [
     project.liveUrl && { href: project.liveUrl, label: t.visitLive, Icon: ExternalLink },
     project.iosUrl && { href: project.iosUrl, label: t.appStore, Icon: ExternalLink },
-    project.androidUrl && { href: project.androidUrl, label: t.googlePlay, Icon: ExternalLink },
+    // An app that isn't on Google Play links to its own download page.
+    project.androidUrl && { href: project.androidUrl, label: project.androidUrl.includes("play.google.com") ? t.googlePlay : t.downloadApp, Icon: ExternalLink },
     project.githubUrl && { href: project.githubUrl.replace(/\.git$/, ""), label: t.sourceCode, Icon: Github },
   ].filter(Boolean) as { href: string; label: string; Icon: typeof ExternalLink }[];
 

@@ -17,23 +17,11 @@ export const newProjects: Project[] = [
     title: "Sanad",
     titleAr: "سند",
     category: "Web",
-    tags: ["React", "Supabase", "PostgreSQL", "Flutter"],
-    imageUrl: "/projects/sanad/banner.webp",
-    images: [
-      "/projects/sanad/splash.webp",
-      "/projects/sanad/welcome.webp",
-      "/projects/sanad/home.webp",
-      "/projects/sanad/honor.webp",
-      "/projects/sanad/transactions.webp",
-      "/projects/sanad/login.webp",
-      "/projects/sanad/activate.webp",
-      "/projects/sanad/register.webp",
-      "/projects/sanad/profile.webp",
-      "/projects/sanad/banner.webp",
-    ],
+    tags: ["React", "Supabase", "PostgreSQL"],
+    imageUrl: "/projects/sanad/web-welcome.webp",
+    images: ["/projects/sanad/web-welcome.webp", "/projects/sanad/web-app.webp", "/projects/sanad/banner.webp"],
     liveUrl: "https://sanad-daraa.netlify.app",
-    githubUrl: "https://github.com/0Ahmad0/sanad-app",
-    description: `The digital gateway for Quranic study-circle paperwork at the Daraa Directorate of Awqaf. It turns ten paper forms into tracked, numbered, printable transactions, on the web and in an Android app.
+    description: `The digital gateway for Quranic study-circle paperwork at the Daraa Directorate of Awqaf. It turns ten paper forms into tracked, numbered, printable transactions. Its Android app is shown as a project of its own.
 
 What it does
 • Ten forms, from opening a circle to trips, competitions and complaints, each with its own fields
@@ -46,8 +34,8 @@ What it does
 Under the hood
 • React 19 and Supabase: PostgreSQL, Auth with two-factor sign-in, Storage and Realtime
 • Every permission enforced by Row Level Security in the database, with policy tests in CI
-• An Android app in Flutter for supervisors and citizens, with notifications, news, surveys and request tracking without an account`,
-    descriptionAr: `البوابة الرقمية لمعاملات الحلقات القرآنية في مديرية أوقاف درعا. تحوّل عشر استمارات ورقية إلى معاملات مرقّمة تُتابع وتُطبع، على الويب وفي تطبيق أندرويد.
+• A download page for the Android app, with one build for current phones and one for older phones`,
+    descriptionAr: `البوابة الرقمية لمعاملات الحلقات القرآنية في مديرية أوقاف درعا. تحوّل عشر استمارات ورقية إلى معاملات مرقّمة تُتابع وتُطبع. وتطبيق الأندرويد معروض كمشروع مستقل.
 
 ما تقدّمه
 • عشر استمارات، من افتتاح حلقة إلى الرحلات والمسابقات والشكاوى، لكلٍّ حقولها
@@ -60,9 +48,9 @@ Under the hood
 من الداخل
 • React 19 وSupabase: قاعدة PostgreSQL، ودخول بتحقق ثنائي، وتخزين، وتحديث لحظي
 • كل صلاحية مفروضة بـ Row Level Security داخل القاعدة، مع اختبارات للسياسات في CI
-• تطبيق أندرويد بـ Flutter للمشرفين والمواطنين، فيه إشعارات وأخبار واستبيانات وتتبّع طلب بلا حساب`,
-    role: "Sole developer: web portal, database and the Android app",
-    roleAr: "المطوّر الوحيد: البوابة، وقاعدة البيانات، وتطبيق أندرويد",
+• صفحة لتحميل تطبيق الأندرويد، بنسخة للجوالات الحديثة ونسخة للجوالات القديمة`,
+    role: "Sole developer: web portal and database",
+    roleAr: "المطوّر الوحيد: البوابة وقاعدة البيانات",
     problem:
       "Every activity, trip or new circle needed a paper form carried between the mosque, the sector supervisor and the department, with no way to know where a request stood.",
     problemAr:
@@ -72,6 +60,66 @@ Under the hood
     decisionAr:
       "ملف واحد لكل استمارة يغذّي نموذج الإنشاء وعرض التفاصيل والكتاب المطبوع، فإضافة حقل تغيّر الثلاثة معًا.",
   },
+  {
+    id: "new-sanad-app",
+    slug: "sanad-app",
+    status: "live",
+    isPublished: true,
+    sortOrder: 3,
+    title: "Sanad app",
+    titleAr: "تطبيق سند",
+    category: "Mobile",
+    tags: ["Flutter", "Dart", "Android"],
+    imageUrl: "/projects/sanad/splash.webp",
+    images: [
+      "/projects/sanad/splash.webp",
+      "/projects/sanad/welcome.webp",
+      "/projects/sanad/home.webp",
+      "/projects/sanad/honor.webp",
+      "/projects/sanad/transactions.webp",
+      "/projects/sanad/login.webp",
+      "/projects/sanad/activate.webp",
+      "/projects/sanad/register.webp",
+      "/projects/sanad/profile.webp",
+    ],
+    androidUrl: "https://sanad-daraa.netlify.app/app",
+    githubUrl: "https://github.com/0Ahmad0/sanad-app",
+    description: `The Android app of Sanad, the Quranic study-circle portal of the Daraa Directorate of Awqaf, for circle supervisors, women's outreach supervisors and citizens. It installs straight from the portal, with no store.
+
+What it does
+• Submit a request and follow it until the decision
+• A notification on the phone when something new arrives
+• The directorate's news and surveys in one place
+• Track a request by its reference number, with no account
+• Check a certificate by scanning its QR code, with no account
+
+Installing
+• A direct download from the portal, with one build for current 64-bit phones and one for older 32-bit phones
+• Android 7 or newer, and a new version installs over the old one`,
+    descriptionAr: `تطبيق الأندرويد لسند، بوابة معاملات الحلقات القرآنية في مديرية أوقاف درعا، لمشرفي الحلقات ومشرفات الدعوة النسائية والمواطنين. يُحمَّل مباشرة من البوابة، بلا متجر.
+
+ما يقدّمه
+• تقديم الطلب ومتابعة حالته حتى صدور القرار
+• إشعار على الجوال عند وصول جديد
+• أخبار المديرية واستبياناتها في مكان واحد
+• تتبّع طلب برقمه المرجعي، بلا حساب
+• التحقق من شهادة بمسح رمز QR، بلا حساب
+
+التثبيت
+• تحميل مباشر من البوابة، بنسخة للجوالات الحديثة 64-bit ونسخة للجوالات القديمة 32-bit
+• أندرويد 7 أو أحدث، والنسخة الجديدة تُثبَّت فوق القديمة`,
+    role: "Sole developer: the Flutter app, its releases and the download page",
+    roleAr: "المطوّر الوحيد: تطبيق Flutter وإصداراته وصفحة التحميل",
+    problem:
+      "Supervisors and citizens follow their requests from their phones, many of them older Android phones, and the app had to reach them without a store listing.",
+    problemAr:
+      "المشرفون والمواطنون يتابعون طلباتهم من جوالاتهم، وكثير منها جوالات أندرويد قديمة، وكان على التطبيق أن يصلهم بلا متجر.",
+    decision:
+      "Two builds from one release, one for 64-bit phones and one for older 32-bit phones, linked from a download page on the portal that tells people which one to pick.",
+    decisionAr:
+      "نسختان من إصدار واحد، واحدة لجوالات 64-bit وواحدة للجوالات القديمة 32-bit، على صفحة تحميل في البوابة تقول لكل شخص أيهما يختار.",
+  },
+
   {
     id: "new-mahjooz",
     slug: "mahjooz",

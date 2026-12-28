@@ -1632,5 +1632,39 @@
       "width": 960,
       "height": 2080
     }
+  ],
+  "/projects/sanad/web-welcome.webp": [
+    {
+      "src": "/images/f889e3ea95b5-480.webp",
+      "width": 480,
+      "height": 301
+    },
+    {
+      "src": "/images/f889e3ea95b5-640.webp",
+      "width": 640,
+      "height": 402
+    },
+    {
+      "src": "/images/f889e3ea95b5-960.webp",
+      "width": 960,
+      "height": 603
+    }
+  ],
+  "/projects/sanad/web-app.webp": [
+    {
+      "src": "/images/8c1c56bac5fc-480.webp",
+      "width": 480,
+      "height": 301
+    },
+    {
+      "src": "/images/8c1c56bac5fc-640.webp",
+      "width": 640,
+      "height": 402
+    },
+    {
+      "src": "/images/8c1c56bac5fc-960.webp",
+      "width": 960,
+      "height": 603
+    }
   ]
 }
