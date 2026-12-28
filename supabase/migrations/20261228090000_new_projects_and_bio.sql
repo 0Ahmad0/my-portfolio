@@ -131,7 +131,7 @@ The online duel runs on Supabase: anonymous sign-in, a Postgres game server with
    'Mobile',
    array['Flutter', 'Supabase', 'Firebase', 'PostgreSQL']::text[],
    '/projects/khamseen/cast.webp',
-   array['/projects/khamseen/home.webp', '/projects/khamseen/duel.webp', '/projects/khamseen/training.webp', '/projects/khamseen/heroes.webp', '/projects/khamseen/challenge.webp', '/projects/khamseen/race.webp', '/projects/khamseen/survival.webp', '/projects/khamseen/explain.webp', '/projects/khamseen/exam.webp', '/projects/khamseen/mistakes.webp', '/projects/khamseen/title.webp', '/projects/khamseen/cast.webp']::text[],
+   array['/projects/khamseen/title.webp', '/projects/khamseen/exam.webp', '/projects/khamseen/survival.webp', '/projects/khamseen/home.webp', '/projects/khamseen/duel.webp', '/projects/khamseen/training.webp', '/projects/khamseen/heroes.webp', '/projects/khamseen/challenge.webp', '/projects/khamseen/race.webp', '/projects/khamseen/explain.webp', '/projects/khamseen/mistakes.webp', '/projects/khamseen/cast.webp']::text[],
    '',
    '',
    'Game design, content pipeline, Flutter app and the Supabase duel server',
