@@ -67,7 +67,7 @@ export default function Hero({ phones, projectCount, reviewCount, averageRating 
           </div>
         </div>
         {phones.length >= 3 && (
-          <div aria-hidden="true" className="relative mx-auto aspect-[1/1.12] w-[78%] max-w-[300px] lg:w-full lg:max-w-none">
+          <div aria-hidden="true" className="relative mx-auto aspect-[1/1.12] w-[88%] max-w-[380px] lg:w-full lg:max-w-none">
             {phones.slice(0, 3).map((phone, i) => (
               <div key={phone.src} className={`${FAN[i]} hero-phone`} style={{ animationDelay: `${120 + i * 90}ms` }}>
                 <Shot src={phone.src} alt="" sizes="(min-width: 1024px) 230px, 150px" className="phone" priority={i === 1} zoomable={false} />

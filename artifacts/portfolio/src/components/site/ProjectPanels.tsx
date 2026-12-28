@@ -30,7 +30,9 @@ type PanelsProps = {
  * opacity change during scroll.
  */
 export default function ProjectPanels({ projects, reviewFor, startIndex, total }: PanelsProps) {
-  const reduced = useReducedMotion();
+  // Scroll-linked motion jitters on phones (the address bar resizes the page mid-scroll), so touch screens get the plain stack.
+  const [touch] = useState(() => window.matchMedia("(pointer: coarse)").matches);
+  const reduced = useReducedMotion() || touch;
   const sentinels = useRef<(HTMLDivElement | null)[]>([]);
   const panels = useRef<(HTMLElement | null)[]>([]);
   const [bounds, setBounds] = useState<{ top: number; height: number }[]>([]);
@@ -187,7 +189,7 @@ function Panel({ project, review, index, total, ground, panelRef, scrollY, bound
               <div className="flex items-start justify-center gap-[clamp(10px,2vw,22px)]">
                 {images.slice(0, 3).map((src, i) => (
                   <RisingPhone key={src} enter={enter} order={i} reduced={reduced}>
-                    <Shot src={src} alt={t.imageOf(title, i + 1)} sizes="(min-width: 1024px) 220px, 30vw" className="phone" fallbackAspect="9 / 19.5" badge={false} />
+                    <Shot src={src} alt={t.imageOf(title, i + 1)} sizes="(min-width: 1024px) 300px, 33vw" className="phone" fallbackAspect="9 / 19.5" badge={false} />
                   </RisingPhone>
                 ))}
               </div>
