@@ -1,4 +1,4 @@
--- Eight projects added or rewritten Dec 28, 2026 (Sanad replaces its in-progress row and its app gets a row of its own), and an About text that covers mobile, web
+-- Eleven projects added or rewritten Dec 28, 2026 (Sanad, Maksab+ and MAEEN replace their in-progress rows, and the Sanad app gets a row of its own), and an About text that covers mobile, web
 -- and backend work. Apply by hand after 20261208120000 (it adds the columns
 -- used here). The text matches artifacts/portfolio/src/contexts/new-projects.ts;
 -- once this runs, that file can go. Screenshots are served from /projects/*.
@@ -351,7 +351,140 @@ Jetpack Compose وHilt وRoom وDataStore وMedia3 وNavigation 3، في بنا�
    'Focus timers are a number counting down, easy to ignore. Raml makes time something you can see pile up and feel when you pick the phone up.',
    'مؤقّتات التركيز رقم يعدّ تنازليًا، يسهل تجاهله. رَمل يجعل الوقت شيئًا تراه يتكوّم وتحسّه حين ترفع الجوال.',
    'A metered valve ties the fallen sand to the timer''s progress, so the simulation can look free while staying exact to the second.',
-   'صمّام محسوب يربط الرمل النازل بتقدّم المؤقّت، فتبدو المحاكاة حرّة وتبقى دقيقة حتى الثانية.')
+   'صمّام محسوب يربط الرمل النازل بتقدّم المؤقّت، فتبدو المحاكاة حرّة وتبقى دقيقة حتى الثانية.'),
+  ('maksab-store',
+   'live',
+   true,
+   2,
+   'Maksab+',
+   'مكسب+',
+   'A multi-tenant loyalty platform for shops in Saudi Arabia. A merchant subscribes and gets a dashboard and a sign-up link of their own; their customers add a loyalty card straight to Apple Wallet or Google Wallet, with no app to install.
+
+What it does
+• Three loyalty programmes: points, stamps and memberships, with rules the merchant sets
+• A card designer in the shop''s own logo and colours, and a card that updates itself on the phone after every visit
+• QR scanning at the till, customer segments, CSV import and Excel export
+• Subscription payments through Moyasar, with renewal reminders by SMS
+• Offers and automations that reach customers when they are due
+
+Under the hood
+• Next.js 16, TypeScript strict, PostgreSQL with Prisma 7 and self-hosted Better Auth
+• Every shop''s data isolated by Row Level Security in Postgres, checked by a test of seven attacks on that isolation
+• The loyalty engine as pure functions: balances always round down, the ledger is append-only, money is stored as whole halalas
+• Payment truth from the gateway''s webhook, guarded so a retried webhook can never activate an account twice
+• Deployed on its own server with Docker and Caddy, with backups and alerts',
+   'منصة ولاء رقمية متعددة المتاجر في السعودية. يشترك التاجر فيحصل على لوحة تحكم ورابط تسجيل خاص به، ويضيف عملاؤه بطاقة الولاء مباشرة إلى Apple Wallet أو Google Wallet، بلا تطبيق يُحمَّل.
+
+ما تقدّمه
+• ثلاثة برامج ولاء: نقاط، وأختام، وعضوية، بقواعد يضبطها التاجر
+• مصمم بطاقة بشعار المتجر وألوانه، وبطاقة تتحدّث وحدها على الجوال بعد كل زيارة
+• مسح QR عند الدفع، وشرائح عملاء، واستيراد CSV وتصدير Excel
+• دفع الاشتراك عبر Moyasar، مع تذكير بالتجديد برسالة SMS
+• عروض وأتمتة تصل العملاء في وقتها
+
+من الداخل
+• Next.js 16 وTypeScript صارم، وPostgreSQL مع Prisma 7، ومصادقة Better Auth مستضافة ذاتيًا
+• بيانات كل متجر معزولة بـ Row Level Security داخل Postgres، ويتحقق منها اختبار لسبع هجمات على العزل
+• محرك الولاء دوال نقية: الرصيد يُقرَّب للأسفل دائمًا، والسجل لا يُعدَّل بل يُضاف إليه، والمبالغ أعداد صحيحة بالهللة
+• حالة الدفع تُؤخذ من إشعار البوابة نفسه، ولا يمكن لإشعار مكرر أن يفعّل حسابًا مرتين
+• منشورة على خادم خاص بـ Docker وCaddy، مع نسخ احتياطي وتنبيهات',
+   'Web',
+   array['Next.js', 'PostgreSQL', 'Prisma', 'TypeScript']::text[],
+   '/projects/maksab/landing.webp',
+   array['/projects/maksab/landing.webp']::text[],
+   'https://maksab.sa',
+   '',
+   '',
+   'Architecture and the whole build: platform, wallets, payments and deployment',
+   'المعمار والبناء كاملًا: المنصة، والمحافظ، والدفع، والنشر',
+   'Paper stamp cards get lost and loyalty apps are rarely installed, so most shops have no way to bring a customer back or know who their regulars are.',
+   'بطاقات الأختام الورقية تضيع وتطبيقات الولاء نادرًا ما تُحمَّل، فلا يملك أغلب أصحاب المتاجر وسيلة لإعادة العميل أو معرفة زبائنه الدائمين.',
+   'Put the card in the wallet the customer already has, and let Postgres itself keep every shop''s data apart, so a query that forgets its filter returns nothing instead of another shop''s customers.',
+   'وضع البطاقة في المحفظة الموجودة أصلًا على جوال العميل، وترك Postgres نفسه يفصل بيانات كل متجر، فالاستعلام الذي ينسى شرطه يعيد صفر نتائج بدل عملاء متجر آخر.'),
+  ('maeen-platform',
+   'in_progress',
+   true,
+   5,
+   'MAEEN',
+   'مَعين',
+   'A multi-tenant SaaS platform for Quran institutes: students and branches, circles and schedules, attendance, memorisation and assessments, with dashboards for staff and a portal for guardians. Each institute keeps its own data, roles and brand.
+
+Where it stands
+• The foundation is built and tested: a pnpm and Turborepo monorepo, a NestJS 11 API on Fastify 5 under /api/v1, and a Next.js 16 web app
+• Arabic first and right to left, light and dark themes, checked against WCAG 2.2 with Playwright and axe
+• 120 unit and integration tests, 18 end-to-end tests, and CI on every push with a dependency audit and a secret scan
+• A live demo on fictitious data: dashboard, students, circles, attendance and recitation approval
+
+What comes next
+• Accounts, institute isolation and fine-grained roles, then the academic modules
+• Flutter apps for teachers and guardians on the same API, working in the circle even offline',
+   'منصة SaaS متعددة المؤسسات لمعاهد تحفيظ القرآن الكريم: الطلاب والفروع، والحلقات والجداول، والحضور، والحفظ والتسميع والاختبارات، مع لوحات متابعة للموظفين وبوابة لأولياء الأمور. ولكل معهد بياناته وأدواره وهويته.
+
+أين وصلت
+• الأساس مبني ومختبر: مستودع موحّد بـ pnpm وTurborepo، وواجهة برمجية NestJS 11 على Fastify 5 تحت ‎/api/v1، وتطبيق ويب Next.js 16
+• عربية أولًا من اليمين لليسار، بوضع فاتح وداكن، ومفحوصة وفق WCAG 2.2 بـ Playwright وaxe
+• 120 اختبار وحدة وتكامل، و18 اختبار من طرف لطرف، وCI مع كل دفعة فيه تدقيق الاعتماديات وفحص للأسرار
+• عرض تجريبي مباشر على بيانات وهمية: لوحة التحكم والطلاب والحلقات والحضور واعتماد التسميع
+
+ما التالي
+• الحسابات وعزل المعاهد والصلاحيات الدقيقة، ثم الوحدات الأكاديمية
+• تطبيقات Flutter للمعلم وولي الأمر على الواجهة نفسها، تعمل في الحلقة حتى بلا إنترنت',
+   'Web',
+   array['Next.js', 'NestJS', 'TypeScript', 'Turborepo']::text[],
+   '/projects/maeen/landing.webp',
+   array['/projects/maeen/landing.webp', '/projects/maeen/dashboard.webp', '/projects/maeen/recitations.webp']::text[],
+   'https://0ahmad0.github.io/maeen-platform/',
+   '',
+   'https://github.com/0Ahmad0/maeen-platform',
+   'Architecture, engineering documentation and the build',
+   'المعمار، والتوثيق الهندسي، والبناء',
+   'Quran institutes run many branches and circles on paper and spreadsheets, with attendance, memorisation and guardian updates scattered across notebooks and chats.',
+   'معاهد التحفيظ تدير فروعًا وحلقات كثيرة على الورق والجداول، والحضور والتسميع وأخبار أولياء الأمور موزعة بين الدفاتر والمحادثات.',
+   'One versioned API as the only home of business rules, serving the web now and the mobile apps later, with every phase approved against written requirements before it is merged.',
+   'واجهة برمجية واحدة بإصدارات هي المكان الوحيد لقواعد العمل، تخدم الويب الآن وتطبيقات الجوال لاحقًا، وكل مرحلة تُعتمد على متطلبات مكتوبة قبل دمجها.'),
+  ('telegram-quiz-scheduler',
+   'live',
+   true,
+   8,
+   'Telegram Quiz Scheduler',
+   'بوت الكويزات',
+   'A Telegram bot that turns a question into a native quiz poll in any group or forum topic, posted now or on a schedule, with Arabic and English menus.
+
+What it does
+• Write a quiz in a private chat, or describe the idea and let Google Gemini or a local Ollama model draft it
+• Post to any group the bot is in, and to any topic of a forum group, with no IDs to copy
+• Queue up to ten quizzes and spread them over one to four times a day, picked with buttons or typed in plain words
+• Code questions go out as a formatted code block with the poll as its reply
+• A bank of 750 programming questions in C++, Java, Python, algorithms and problem solving, free for the first 50 and unlocked with Telegram Stars
+
+Built carefully
+• Only listed owners can draft or post, and a missed or unconfirmed send is never re-sent silently
+• 88 offline tests that need no token or network',
+   'بوت تيليغرام يحوّل السؤال إلى تصويت كويز أصلي في أي مجموعة أو موضوع، ينشره فورًا أو بموعد، بواجهة عربية وإنجليزية.
+
+ما يقدّمه
+• كتابة الكويز في محادثة خاصة، أو وصف الفكرة ليصوغها Gemini من Google أو نموذج Ollama محلي
+• النشر في أي مجموعة فيها البوت، وفي أي موضوع من مجموعة منتدى، بلا معرّفات تُنسخ
+• جدولة حتى عشرة كويزات وتوزيعها على مرة إلى أربع مرات يوميًا، بالأزرار أو بكتابة الوقت بكلامك
+• أسئلة الكود تُرسل ككتلة كود منسّقة والتصويت ردًا عليها
+• بنك من 750 سؤال برمجة في C++ وJava وPython والخوارزميات وحل المشكلات، أول 50 مجانًا والباقي بنجوم تيليغرام
+
+مبني بعناية
+• المالكون المحددون فقط يكتبون وينشرون، والإرسال الفائت أو غير المؤكد لا يُعاد بصمت أبدًا
+• 88 اختبارًا تعمل بلا توكن ولا إنترنت',
+   'Web',
+   array['Python', 'aiogram', 'Gemini', 'Ollama']::text[],
+   '/projects/quiz-bot/avatar.webp',
+   array['/projects/quiz-bot/avatar.webp']::text[],
+   '',
+   '',
+   'https://github.com/0Ahmad0/telegram-quiz-scheduler',
+   'The whole bot: Python, scheduling, AI drafting and the question bank',
+   'البوت كاملًا: Python والجدولة والصياغة بالذكاء الاصطناعي وبنك الأسئلة',
+   'Teachers who quiz their groups on Telegram write every poll by hand, at the moment it has to go out, one group at a time.',
+   'المعلم الذي يختبر طلابه على تيليغرام يكتب كل تصويت بيده، في لحظة نشره، مجموعة بعد مجموعة.',
+   'Draft once in private, review, then post or queue: nothing reaches a group before the owner has seen it, and the bot never guesses when a send failed.',
+   'الكتابة مرة واحدة في الخاص ثم المراجعة ثم النشر أو الجدولة: لا يصل شيء إلى المجموعة قبل أن يراه المالك، ولا يخمّن البوت أبدًا حين يفشل إرسال.')
 on conflict (slug) do update set
   status = excluded.status,
   is_published = excluded.is_published,

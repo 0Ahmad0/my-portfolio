@@ -1666,5 +1666,90 @@
       "width": 960,
       "height": 603
     }
+  ],
+  "/projects/maksab/landing.webp": [
+    {
+      "src": "/images/13ec58a8a954-480.webp",
+      "width": 480,
+      "height": 244
+    },
+    {
+      "src": "/images/13ec58a8a954-640.webp",
+      "width": 640,
+      "height": 326
+    },
+    {
+      "src": "/images/13ec58a8a954-960.webp",
+      "width": 960,
+      "height": 489
+    }
+  ],
+  "/projects/maeen/landing.webp": [
+    {
+      "src": "/images/9677986e22a6-480.webp",
+      "width": 480,
+      "height": 303
+    },
+    {
+      "src": "/images/9677986e22a6-640.webp",
+      "width": 640,
+      "height": 404
+    },
+    {
+      "src": "/images/9677986e22a6-960.webp",
+      "width": 960,
+      "height": 606
+    }
+  ],
+  "/projects/maeen/dashboard.webp": [
+    {
+      "src": "/images/15d5020290f2-480.webp",
+      "width": 480,
+      "height": 303
+    },
+    {
+      "src": "/images/15d5020290f2-640.webp",
+      "width": 640,
+      "height": 404
+    },
+    {
+      "src": "/images/15d5020290f2-960.webp",
+      "width": 960,
+      "height": 606
+    }
+  ],
+  "/projects/maeen/recitations.webp": [
+    {
+      "src": "/images/ce1f97f042f7-480.webp",
+      "width": 480,
+      "height": 303
+    },
+    {
+      "src": "/images/ce1f97f042f7-640.webp",
+      "width": 640,
+      "height": 404
+    },
+    {
+      "src": "/images/ce1f97f042f7-960.webp",
+      "width": 960,
+      "height": 606
+    }
+  ],
+  "/projects/quiz-bot/avatar.webp": [
+    {
+      "src": "/images/c95dfcf931ff-480.webp",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "src": "/images/c95dfcf931ff-640.webp",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "src": "/images/c95dfcf931ff-960.webp",
+      "width": 960,
+      "height": 960
+    }
   ]
 }
