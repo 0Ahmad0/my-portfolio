@@ -355,47 +355,47 @@ body {
   border-radius: 14px;
   background: var(--color-ink-2);
 }
-/* Phone mockup around a real screen: a dark body with a lit edge and side
-   buttons. Nothing covers the screenshot itself. */
+/* One phone for every app screen on the site: a thin black bezel with a metal
+   rim, like a current flagship. Store graphics from the database already hold
+   a phone, so Shot shows those bare instead (see Shot.tsx). Nothing covers
+   the screenshot itself. */
 .phone {
   position: relative;
   display: block;
   width: 100%;
-  padding: 2.6%;
-  border-radius: 14% / 6.6%;
-  background: linear-gradient(150deg, #3b3e38 0%, #121411 38%, #1d1f1b 70%, #3a3d37 100%);
+  padding: 2.1%;
+  border-radius: 13% / 6.2%;
+  background: #070807;
   box-shadow:
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
-    inset 0 0 0 4px #0b0c0a,
-    0 0 0 1px rgba(0, 0, 0, 0.55),
-    0 14px 28px rgba(0, 0, 0, 0.28),
-    0 44px 90px rgba(0, 0, 0, 0.45);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 0 0 3px #000,
+    0 0 0 1.5px #2a2c2a,
+    0 0 0 2.5px #0c0d0c,
+    0 18px 32px rgba(0, 0, 0, 0.3),
+    0 50px 90px rgba(0, 0, 0, 0.42);
 }
-.phone::before,
 .phone::after {
   content: "";
   position: absolute;
-  width: 2.2%;
+  inset-inline-end: -1.1%;
+  top: 22%;
+  width: 1.2%;
+  height: 12%;
   border-radius: 2px;
-  background: linear-gradient(90deg, #2c2e2a, #4a4d46);
-}
-.phone::before {
-  inset-inline-end: -1.6%;
-  top: 24%;
-  height: 11%;
-}
-.phone::after {
-  inset-inline-start: -1.6%;
-  top: 17%;
-  height: 7%;
+  background: linear-gradient(90deg, #1b1c1b, #3b3d3a);
 }
 .device-screen {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 11.8% / 5.6%;
-  background: #0b0c0a;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  border-radius: 11.2% / 5.3%;
+  background: #000;
+}
+.device-plain {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6%;
 }
 
 /* Browser window around a website screenshot. */
@@ -519,8 +519,8 @@ main[id] {
 .hero-phone {
   transform: rotate(var(--r));
 }
-/* Hero phones change screens in turn (components/site/Hero.tsx). All share one
-   screen shape so a swap never resizes the phone. */
+/* Hero phones leave and return as a set (components/site/Hero.tsx). All share
+   one screen shape so a new set never resizes the phones. */
 .hero-screens {
   position: relative;
   aspect-ratio: 1185 / 2356;
@@ -534,21 +534,30 @@ main[id] {
   object-fit: cover;
   object-position: top;
 }
-.hero-screen.is-next {
+.hero-preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
   opacity: 0;
+  pointer-events: none;
 }
-.hero-screen.is-cur {
-  z-index: 1;
+.hero-phone.is-back {
+  animation: phone-return 1.1s var(--ease-out-quint) both;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-screen.is-cur {
-    animation: screen-in 0.9s var(--ease-out-quint) both;
-  }
+.hero-phone.is-leaving {
+  animation: phone-leave 0.6s cubic-bezier(0.5, 0, 0.75, 0) both;
 }
-@keyframes screen-in {
+@keyframes phone-return {
   from {
     opacity: 0;
-    transform: scale(1.06);
+    transform: translateY(80px) rotate(var(--r));
+  }
+}
+@keyframes phone-leave {
+  to {
+    opacity: 0;
+    transform: translateY(50px) rotate(var(--r)) scale(0.96);
   }
 }
 /* Held behind the intro curtain, then played as it lifts. */

@@ -111,64 +111,72 @@ function Stat({ value, label, title }: { value: string; label: string; title?: s
 }
 
 type Phone = { src: string; alt: string };
-const TURN_MS = 1500;
+const HOLD_MS = 6500;
+const LEAVE_MS = 850;
+const SIZES = "(min-width: 1024px) 230px, 150px";
 
 /**
- * Three phones that take turns showing the next screen from the pool, one phone
- * every TURN_MS, so each changes about every 4.5s and never all at once.
+ * Three phones shown as a set. Every HOLD_MS the whole set, frames included,
+ * sinks away one phone after another and the next set rises in its place.
  */
 function HeroPhones({ phones }: { phones: Phone[] }) {
   const reduced = useReducedMotion();
-  const cycling = !reduced && phones.length > 3;
-  const [tick, setTick] = useState(0);
+  const sets = Math.floor(phones.length / 3);
+  const cycling = !reduced && sets > 1;
+  const [set, setSet] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+  const [wait, setWait] = useState(0);
   useEffect(() => {
     if (!cycling) return;
-    const id = window.setInterval(() => {
-      if (!document.hidden) setTick((t) => t + 1);
-    }, TURN_MS);
-    return () => window.clearInterval(id);
-  }, [cycling]);
+    const id = window.setTimeout(
+      () => {
+        if (leaving) {
+          setSet((n) => (n + 1) % sets);
+          setLeaving(false);
+        } else if (document.hidden) {
+          setWait((n) => n + 1); // try again later rather than change sets nobody sees
+        } else {
+          setLeaving(true);
+        }
+      },
+      leaving ? LEAVE_MS : HOLD_MS,
+    );
+    return () => window.clearTimeout(id);
+  }, [cycling, leaving, sets, wait]);
+  const at = (n: number, i: number) => phones[(n % Math.max(sets, 1)) * 3 + i];
   return (
     <div aria-hidden="true" className="relative mx-auto aspect-[1/1.12] w-[88%] max-w-[380px] lg:w-full lg:max-w-none">
-      {FAN.map((fan, slot) => {
-        // Slot k moves on ticks k+1, k+4, k+7...; its screens are pool[k], pool[k+3], ...
-        const turns = Math.floor((tick - slot + 2) / 3);
-        const at = (n: number) => phones[(slot + 3 * n) % phones.length];
+      {FAN.map((fan, i) => {
+        const phone = at(set, i);
+        const delay = leaving ? i * 90 : set === 0 ? 120 + i * 90 : i * 120;
         return (
-          <div key={slot} className={`${fan} hero-phone`} style={{ animationDelay: `${120 + slot * 90}ms` }}>
-            <HeroScreen
-              prev={turns > 0 ? at(turns - 1) : undefined}
-              cur={at(turns)}
-              next={cycling ? at(turns + 1) : undefined}
-              priority={slot === 1}
-            />
+          <div
+            key={`${set}-${i}`}
+            className={`${fan} hero-phone${set > 0 ? " is-back" : ""}${leaving ? " is-leaving" : ""}`}
+            style={{ animationDelay: `${delay}ms` }}
+          >
+            <span className="phone">
+              <span className="device-screen hero-screens">
+                <ResponsiveImage
+                  src={phone.src}
+                  alt=""
+                  sizes={SIZES}
+                  className="hero-screen"
+                  {...(set === 0 && i === 1 ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+                />
+              </span>
+            </span>
           </div>
         );
       })}
+      {cycling && (
+        // The next set loads unseen, so it is ready when it rises.
+        <span className="hero-preload">
+          {FAN.map((_, i) => (
+            <ResponsiveImage key={at(set + 1, i).src} src={at(set + 1, i).src} alt="" sizes={SIZES} loading="eager" />
+          ))}
+        </span>
+      )}
     </div>
-  );
-}
-
-/** The screen fades in over the one before it; the next one waits unseen so it is already loaded. */
-function HeroScreen({ prev, cur, next, priority }: { prev?: Phone; cur: Phone; next?: Phone; priority: boolean }) {
-  const layers = new Map<string, string>();
-  for (const [shot, role] of [[cur, "is-cur"], [prev, "is-prev"], [next, "is-next"]] as const) {
-    if (shot && !layers.has(shot.src)) layers.set(shot.src, role);
-  }
-  return (
-    <span className="phone">
-      <span className="device-screen hero-screens">
-        {[...layers].map(([src, role]) => (
-          <ResponsiveImage
-            key={src}
-            src={src}
-            alt=""
-            sizes="(min-width: 1024px) 230px, 150px"
-            className={`hero-screen ${role}`}
-            {...(priority && role === "is-cur" ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
-          />
-        ))}
-      </span>
-    </span>
   );
 }

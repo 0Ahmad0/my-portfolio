@@ -1241,5 +1241,243 @@
       "width": 480,
       "height": 972
     }
+  ],
+  "/projects/khamseen/daily.webp": [
+    {
+      "src": "/images/95f649f47058-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/95f649f47058-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/95f649f47058-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/exam-grid.webp": [
+    {
+      "src": "/images/df6c34a72bf2-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/df6c34a72bf2-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/df6c34a72bf2-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/invite.webp": [
+    {
+      "src": "/images/4ce63c17c03c-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/4ce63c17c03c-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/4ce63c17c03c-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/language.webp": [
+    {
+      "src": "/images/df841f006361-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/df841f006361-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/df841f006361-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/lantern.webp": [
+    {
+      "src": "/images/96b653a149a5-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/96b653a149a5-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/96b653a149a5-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/name.webp": [
+    {
+      "src": "/images/6d9f886d7d4a-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/6d9f886d7d4a-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/6d9f886d7d4a-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/quiz.webp": [
+    {
+      "src": "/images/27fd8bd72ec8-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/27fd8bd72ec8-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/27fd8bd72ec8-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/race-question.webp": [
+    {
+      "src": "/images/06ad445a43e1-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/06ad445a43e1-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/06ad445a43e1-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/rules.webp": [
+    {
+      "src": "/images/f9d8aac67437-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/f9d8aac67437-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/f9d8aac67437-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/settings.webp": [
+    {
+      "src": "/images/0a87a914a25d-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/0a87a914a25d-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/0a87a914a25d-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/survival-intro.webp": [
+    {
+      "src": "/images/6f87899c2f8a-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/6f87899c2f8a-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/6f87899c2f8a-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/survival-result.webp": [
+    {
+      "src": "/images/b5bb831f7711-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/b5bb831f7711-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/b5bb831f7711-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/theme.webp": [
+    {
+      "src": "/images/6ae34c84f46c-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/6ae34c84f46c-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/6ae34c84f46c-960.webp",
+      "width": 960,
+      "height": 1909
+    }
+  ],
+  "/projects/khamseen/wrong-explain.webp": [
+    {
+      "src": "/images/c7d5549185e7-480.webp",
+      "width": 480,
+      "height": 954
+    },
+    {
+      "src": "/images/c7d5549185e7-640.webp",
+      "width": 640,
+      "height": 1272
+    },
+    {
+      "src": "/images/c7d5549185e7-960.webp",
+      "width": 960,
+      "height": 1909
+    }
   ]
 }

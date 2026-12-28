@@ -142,12 +142,14 @@ function Panel({ project, review, index, total, ground, panelRef, scrollY, bound
   const { kind, images } = showcase(project);
   const quote = review && pick(ar, review.text, review.textAr);
   const live = project.liveUrl || project.androidUrl || project.iosUrl;
+  // Where scroll-linked motion is off (touch), each panel fades up as it arrives (useReveal).
+  const reveal = reduced ? "" : undefined;
 
   return (
     <section ref={panelRef} className={`panel ${ground.light ? "" : "on-dark"}`} style={{ background: ground.bg, color: ground.fg }} aria-labelledby={`p-${project.id}`}>
       <m.div style={reduced ? undefined : { scale }} className="w-full origin-top py-8 will-change-transform sm:py-16">
         <div className="wrap grid items-center gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)]">
-          <m.div style={reduced ? undefined : { y: copyY }} className="min-w-0">
+          <m.div style={reduced ? undefined : { y: copyY }} className="min-w-0" data-reveal={reveal}>
             <div className="ledger flex flex-wrap justify-between gap-x-4 gap-y-1" style={{ color: ground.meta }}>
               <bdi dir="ltr">
                 {String(index).padStart(2, "0")} / {String(total).padStart(2, "0")}
@@ -189,19 +191,23 @@ function Panel({ project, review, index, total, ground, panelRef, scrollY, bound
               <div className="flex items-start justify-center gap-[clamp(10px,2vw,22px)]">
                 {images.slice(0, 3).map((src, i) => (
                   <RisingPhone key={src} enter={enter} order={i} reduced={reduced}>
-                    <Shot src={src} alt={t.imageOf(title, i + 1)} sizes="(min-width: 1024px) 300px, 33vw" className="phone" fallbackAspect="9 / 19.5" badge={false} />
+                    <div data-reveal={reveal}>
+                      <Shot src={src} alt={t.imageOf(title, i + 1)} sizes="(min-width: 1024px) 300px, 33vw" className="phone" fallbackAspect="9 / 19.5" badge={false} />
+                    </div>
                   </RisingPhone>
                 ))}
               </div>
             ) : (
               images[0] && (
                 <RisingPhone enter={enter} order={1} reduced={reduced} wide>
+                  <div data-reveal={reveal}>
                   <Shot
                     src={images[0]}
                     alt={t.imageOf(title, 1)}
                     sizes="(min-width: 1320px) 700px, (min-width: 1024px) 54vw, 92vw"
                     className="browser panel-wide"
                   />
+                  </div>
                 </RisingPhone>
               )
             )}
