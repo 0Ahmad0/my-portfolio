@@ -995,5 +995,22 @@
       "width": 960,
       "height": 1909
     }
+  ],
+  "/projects/sanad/banner.webp": [
+    {
+      "src": "/images/d38994c626b6-480.webp",
+      "width": 480,
+      "height": 192
+    },
+    {
+      "src": "/images/d38994c626b6-640.webp",
+      "width": 640,
+      "height": 256
+    },
+    {
+      "src": "/images/d38994c626b6-960.webp",
+      "width": 960,
+      "height": 384
+    }
   ]
 }

@@ -1,13 +1,65 @@
 import type { Project } from "./portfolio-data";
 
 /**
- * Six projects added in late Dec 2026. The same rows are inserted by
- * supabase/migrations/20261228090000_six_new_projects.sql.
+ * Projects added in late Dec 2026. The same rows are inserted by
+ * supabase/migrations/20261228090000_new_projects_and_bio.sql.
  * shortcut: shown from code while that migration is not applied yet, so the
  * preview can show them; delete this file and its use in PortfolioContext once
- * the rows exist in the database (a row with the same slug always wins).
+ * the migration has run (until then these replace any row with the same slug).
  */
 export const newProjects: Project[] = [
+  {
+    id: "new-sanad",
+    slug: "sanad-web",
+    status: "live",
+    isPublished: true,
+    sortOrder: 3,
+    title: "Sanad",
+    titleAr: "سند",
+    category: "Web",
+    tags: ["React", "Supabase", "PostgreSQL", "Flutter"],
+    imageUrl: "/projects/sanad/banner.webp",
+    images: ["/projects/sanad/banner.webp"],
+    githubUrl: "https://github.com/0Ahmad0/sanad-app",
+    description: `The digital gateway for Quranic study-circle paperwork at the Daraa Directorate of Awqaf. It turns ten paper forms into tracked, numbered, printable transactions, on the web and in an Android app.
+
+What it does
+• Ten forms, from opening a circle to trips, competitions and complaints, each with its own fields
+• Automatic reference numbers like ACT-26-034 that never collide, even after a delete
+• An official A4 letter with the state letterhead, signature blocks and ornaments, printed straight from the request
+• WhatsApp follow-up with a message for each status, and confidential complaints that hide the sender from supervisors
+• Quran certificates issued in batches, each with a QR code anyone can check against the directorate's record
+• Arabic-first, right to left, light and dark, with tables that turn into cards on a phone
+
+Under the hood
+• React 19 and Supabase: PostgreSQL, Auth with two-factor sign-in, Storage and Realtime
+• Every permission enforced by Row Level Security in the database, with policy tests in CI
+• An Android app in Flutter for supervisors and citizens, with notifications, news, surveys and request tracking without an account`,
+    descriptionAr: `البوابة الرقمية لمعاملات الحلقات القرآنية في مديرية أوقاف درعا. تحوّل عشر استمارات ورقية إلى معاملات مرقّمة تُتابع وتُطبع، على الويب وفي تطبيق أندرويد.
+
+ما تقدّمه
+• عشر استمارات، من افتتاح حلقة إلى الرحلات والمسابقات والشكاوى، لكلٍّ حقولها
+• أرقام مرجعية تلقائية مثل ACT-26-034 لا تتكرر أبدًا، حتى بعد الحذف
+• كتاب رسمي A4 بترويسة الدولة وخانات التوقيع والزخرفة، يُطبع مباشرة من الطلب
+• متابعة عبر واتساب برسالة لكل حالة، وشكاوى سرية تُخفي اسم مقدّمها عن المشرفين
+• شهادات حفظ تُصدر دفعة واحدة، لكلٍّ رمز QR يتحقق منه أي أحد من سجل المديرية
+• عربية أولًا، من اليمين لليسار، بوضع فاتح وداكن، وجداول تصير بطاقات على الجوال
+
+من الداخل
+• React 19 وSupabase: قاعدة PostgreSQL، ودخول بتحقق ثنائي، وتخزين، وتحديث لحظي
+• كل صلاحية مفروضة بـ Row Level Security داخل القاعدة، مع اختبارات للسياسات في CI
+• تطبيق أندرويد بـ Flutter للمشرفين والمواطنين، فيه إشعارات وأخبار واستبيانات وتتبّع طلب بلا حساب`,
+    role: "Sole developer: web portal, database and the Android app",
+    roleAr: "المطوّر الوحيد: البوابة، وقاعدة البيانات، وتطبيق أندرويد",
+    problem:
+      "Every activity, trip or new circle needed a paper form carried between the mosque, the sector supervisor and the department, with no way to know where a request stood.",
+    problemAr:
+      "كل نشاط أو رحلة أو حلقة جديدة كان يحتاج استمارة ورقية تنتقل بين المسجد ومشرف القطاع والدائرة، دون أي طريقة لمعرفة أين وصل الطلب.",
+    decision:
+      "One schema file per form feeds the creation form, the detail view and the printed letter, so adding a field changes all three at once.",
+    decisionAr:
+      "ملف واحد لكل استمارة يغذّي نموذج الإنشاء وعرض التفاصيل والكتاب المطبوع، فإضافة حقل تغيّر الثلاثة معًا.",
+  },
   {
     id: "new-mahjooz",
     slug: "mahjooz",

@@ -441,6 +441,15 @@ body {
   padding-top: clamp(16px, 6svh, 64px);
   overflow: hidden;
 }
+/* On phones the sheets don't stack: each one scrolls by in place, so a half-covered,
+   empty sheet never flashes past. */
+@media (max-width: 1023px) {
+  .panel {
+    position: relative;
+    min-height: auto;
+    padding-top: 0;
+  }
+}
 
 .row-arrow {
   transition:

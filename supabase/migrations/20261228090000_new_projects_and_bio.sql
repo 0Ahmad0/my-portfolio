@@ -1,4 +1,4 @@
--- Six projects added Dec 28, 2026, and an About text that covers mobile, web
+-- Seven projects added or rewritten Dec 28, 2026 (Sanad replaces its in-progress row), and an About text that covers mobile, web
 -- and backend work. Apply by hand after 20261208120000 (it adds the columns
 -- used here). The text matches artifacts/portfolio/src/contexts/new-projects.ts;
 -- once this runs, that file can go. Screenshots are served from /projects/*.
@@ -6,6 +6,52 @@
 insert into portfolio_projects
   (slug, status, is_published, sort_order, title, title_ar, description, description_ar, category, tags, image_url, images, live_url, github_url, role, role_ar, problem, problem_ar, decision, decision_ar)
 values
+  ('sanad-web',
+   'live',
+   true,
+   3,
+   'Sanad',
+   'سند',
+   'The digital gateway for Quranic study-circle paperwork at the Daraa Directorate of Awqaf. It turns ten paper forms into tracked, numbered, printable transactions, on the web and in an Android app.
+
+What it does
+• Ten forms, from opening a circle to trips, competitions and complaints, each with its own fields
+• Automatic reference numbers like ACT-26-034 that never collide, even after a delete
+• An official A4 letter with the state letterhead, signature blocks and ornaments, printed straight from the request
+• WhatsApp follow-up with a message for each status, and confidential complaints that hide the sender from supervisors
+• Quran certificates issued in batches, each with a QR code anyone can check against the directorate''s record
+• Arabic-first, right to left, light and dark, with tables that turn into cards on a phone
+
+Under the hood
+• React 19 and Supabase: PostgreSQL, Auth with two-factor sign-in, Storage and Realtime
+• Every permission enforced by Row Level Security in the database, with policy tests in CI
+• An Android app in Flutter for supervisors and citizens, with notifications, news, surveys and request tracking without an account',
+   'البوابة الرقمية لمعاملات الحلقات القرآنية في مديرية أوقاف درعا. تحوّل عشر استمارات ورقية إلى معاملات مرقّمة تُتابع وتُطبع، على الويب وفي تطبيق أندرويد.
+
+ما تقدّمه
+• عشر استمارات، من افتتاح حلقة إلى الرحلات والمسابقات والشكاوى، لكلٍّ حقولها
+• أرقام مرجعية تلقائية مثل ACT-26-034 لا تتكرر أبدًا، حتى بعد الحذف
+• كتاب رسمي A4 بترويسة الدولة وخانات التوقيع والزخرفة، يُطبع مباشرة من الطلب
+• متابعة عبر واتساب برسالة لكل حالة، وشكاوى سرية تُخفي اسم مقدّمها عن المشرفين
+• شهادات حفظ تُصدر دفعة واحدة، لكلٍّ رمز QR يتحقق منه أي أحد من سجل المديرية
+• عربية أولًا، من اليمين لليسار، بوضع فاتح وداكن، وجداول تصير بطاقات على الجوال
+
+من الداخل
+• React 19 وSupabase: قاعدة PostgreSQL، ودخول بتحقق ثنائي، وتخزين، وتحديث لحظي
+• كل صلاحية مفروضة بـ Row Level Security داخل القاعدة، مع اختبارات للسياسات في CI
+• تطبيق أندرويد بـ Flutter للمشرفين والمواطنين، فيه إشعارات وأخبار واستبيانات وتتبّع طلب بلا حساب',
+   'Web',
+   array['React', 'Supabase', 'PostgreSQL', 'Flutter']::text[],
+   '/projects/sanad/banner.webp',
+   array['/projects/sanad/banner.webp']::text[],
+   '',
+   'https://github.com/0Ahmad0/sanad-app',
+   'Sole developer: web portal, database and the Android app',
+   'المطوّر الوحيد: البوابة، وقاعدة البيانات، وتطبيق أندرويد',
+   'Every activity, trip or new circle needed a paper form carried between the mosque, the sector supervisor and the department, with no way to know where a request stood.',
+   'كل نشاط أو رحلة أو حلقة جديدة كان يحتاج استمارة ورقية تنتقل بين المسجد ومشرف القطاع والدائرة، دون أي طريقة لمعرفة أين وصل الطلب.',
+   'One schema file per form feeds the creation form, the detail view and the printed letter, so adding a field changes all three at once.',
+   'ملف واحد لكل استمارة يغذّي نموذج الإنشاء وعرض التفاصيل والكتاب المطبوع، فإضافة حقل تغيّر الثلاثة معًا.'),
   ('mahjooz',
    'live',
    true,
@@ -254,7 +300,26 @@ Jetpack Compose وHilt وRoom وDataStore وMedia3 وNavigation 3، في بنا�
    'مؤقّتات التركيز رقم يعدّ تنازليًا، يسهل تجاهله. رَمل يجعل الوقت شيئًا تراه يتكوّم وتحسّه حين ترفع الجوال.',
    'A metered valve ties the fallen sand to the timer''s progress, so the simulation can look free while staying exact to the second.',
    'صمّام محسوب يربط الرمل النازل بتقدّم المؤقّت، فتبدو المحاكاة حرّة وتبقى دقيقة حتى الثانية.')
-on conflict (slug) do nothing;
+on conflict (slug) do update set
+  status = excluded.status,
+  is_published = excluded.is_published,
+  sort_order = excluded.sort_order,
+  title = excluded.title,
+  title_ar = excluded.title_ar,
+  description = excluded.description,
+  description_ar = excluded.description_ar,
+  category = excluded.category,
+  tags = excluded.tags,
+  image_url = excluded.image_url,
+  images = excluded.images,
+  live_url = excluded.live_url,
+  github_url = excluded.github_url,
+  role = excluded.role,
+  role_ar = excluded.role_ar,
+  problem = excluded.problem,
+  problem_ar = excluded.problem_ar,
+  decision = excluded.decision,
+  decision_ar = excluded.decision_ar;
 
 -- Replaces the current About text. Edit it any time in the dashboard.
 update portfolio_personal_info

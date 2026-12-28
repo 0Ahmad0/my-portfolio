@@ -322,9 +322,9 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
 
   /* Public views: pinned first, rest shuffled on every page load. */
   const siteProjects = useMemo(() => {
-    // Code-defined projects fill in until their migration adds the rows (see new-projects.ts).
-    const have = new Set(projects.map(projectSlug));
-    const merged = [...projects, ...newProjects.filter((p) => !have.has(projectSlug(p)))];
+    // Code-defined projects stand in for their rows until the migration runs (see new-projects.ts).
+    const mine = new Set(newProjects.map(projectSlug));
+    const merged = [...projects.filter((p) => !mine.has(projectSlug(p))), ...newProjects];
     merged.sort((x, y) => (x.sortOrder ?? 0) - (y.sortOrder ?? 0));
     return displayOrder(merged, siteSettings.randomOrderEnabled);
   }, [projects, siteSettings.randomOrderEnabled]);
