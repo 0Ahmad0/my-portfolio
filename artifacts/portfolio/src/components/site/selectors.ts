@@ -14,7 +14,6 @@ export function arrangeProjects(projects: Project[]) {
   return { live, featured, panels, listed, inProgress };
 }
 
-/** One real phone screen from each of three different apps, for the hero. */
 /** Phone screens for the hero, taken in turns across projects so neighbours differ. */
 export function heroPhones(projects: Project[], perProject = 3, max = 15) {
   const lists = projects.map((p) =>
@@ -47,3 +46,20 @@ export function highlightReviews(reviews: Testimonial[], used: Testimonial[], ar
 }
 
 export { reviewFor };
+
+/** Ahmad's pick for phones, in his order; the rest are one tap away on /projects. */
+const PHONE_PICKS = [
+  ["tibyan", "تبيان", "تِبيان"],
+  ["sande", "sandi", "ساندي"],
+  ["tigre", "تيغري"],
+  ["vivafone", "فيفافون", "فيفا"],
+  ["sanad-web"],
+  ["wajhni-app"],
+  ["maksab", "مكسب"],
+];
+export function phonePicks(projects: Project[]) {
+  const key = (p: Project) => [p.slug, p.title, p.titleAr].filter(Boolean).join(" ").toLowerCase().replace(/\s+/g, "");
+  return PHONE_PICKS.map((names) => projects.find((p) => names.some((n) => key(p).includes(n.replace(/\s+/g, ""))))).filter(
+    (p, i, all): p is Project => Boolean(p) && all.indexOf(p) === i,
+  );
+}

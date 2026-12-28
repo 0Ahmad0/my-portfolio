@@ -1,4 +1,4 @@
--- Eleven projects added or rewritten Dec 28, 2026 (Sanad, Maksab+ and MAEEN replace their in-progress rows, and the Sanad app gets a row of its own), and an About text that covers mobile, web
+-- Twelve projects added or rewritten Dec 28, 2026 (Sanad, Maksab+ and MAEEN replace their in-progress rows, and the Sanad and Wajhni apps get rows of their own), and an About text that covers mobile, web
 -- and backend work. Apply by hand after 20261208120000 (it adds the columns
 -- used here). The text matches artifacts/portfolio/src/contexts/new-projects.ts;
 -- once this runs, that file can go. Screenshots are served from /projects/*.
@@ -265,44 +265,77 @@ All content lives in JSON validated at build time, so a missing field fails the 
    true,
    6,
    'Wajhni',
-   'وَجِّهْني',
-   'A working-capital financing platform for small and medium businesses in Saudi Arabia, built for a Saudi client as a website and a mobile app.
+   'وجهني',
+   'The website of a working-capital financing platform for small and medium businesses in Saudi Arabia, built for a Saudi client. Its mobile app is shown as a project of its own.
 
-The website
+What it does
 • A clear path from the first message to a financing decision, in three steps
 • An instalment calculator that splits the amount, cost and fees over the months
 • Proof figures that appear only once the client confirms them, never as placeholders
-• Animated hero and cards with a premium feel, on a static Astro build
+• An animated hero and cards with a premium feel, on a fast static Astro build',
+   'موقع منصّة لتمويل رأس المال العامل للمنشآت الصغيرة والمتوسطة في السعودية، لعميل سعودي. وتطبيق الجوال معروض كمشروع مستقل.
 
-The mobile app (Android and iOS)
-• Business financing requests and personal consultations, saved to a Google Sheet through Apps Script, with duplicate and formula-injection checks
-• An optional WhatsApp hand-off with the request details after saving
-• Riverpod 3 with MVVM and a feature-first structure, a design system of its own, and iOS builds uploaded to TestFlight from CI without a Mac',
-   'منصّة لتمويل رأس المال العامل للمنشآت الصغيرة والمتوسطة في السعودية، لعميل سعودي، بموقع وتطبيق جوال.
-
-الموقع
+ما يقدّمه
 • مسار واضح من أول رسالة حتى قرار التمويل، بثلاث خطوات
 • حاسبة قسط تقسم المبلغ والتكلفة والرسوم على الأشهر
 • أرقام الثقة تظهر فقط بعد أن يؤكدها العميل، لا كأرقام وهمية
-• واجهة وبطاقات متحركة بإحساس فاخر، على بناء Astro ثابت
-
-تطبيق الجوال (Android وiOS)
-• طلبات تمويل المنشآت والاستشارات الفردية، تُحفظ في Google Sheet عبر Apps Script، مع منع التكرار وحقن الصيغ
-• تحويل اختياري إلى واتساب بتفاصيل الطلب بعد حفظه
-• Riverpod 3 بنمط MVVM وبنية حسب الميزات، ونظام تصميم خاص، وبناء iOS يُرفع إلى TestFlight من CI بلا جهاز Mac',
+• واجهة وبطاقات متحركة بإحساس فاخر، على بناء Astro ثابت وسريع',
    'Web',
-   array['Astro', 'Flutter', 'Riverpod', 'TypeScript']::text[],
+   array['Astro', 'TypeScript', 'CSS']::text[],
    '/projects/wajhni/hero.webp',
-   array['/projects/wajhni/app-home.webp', '/projects/wajhni/app-request.webp', '/projects/wajhni/app-services.webp', '/projects/wajhni/app-contact.webp', '/projects/wajhni/app-steps.webp', '/projects/wajhni/app-how.webp', '/projects/wajhni/hero.webp']::text[],
+   array['/projects/wajhni/hero.webp', '/projects/wajhni/calculator.webp']::text[],
    'https://0ahmad0.github.io/Wajhni-Platform/',
    '',
    '',
-   'Website and mobile app, from design to delivery',
-   'الموقع وتطبيق الجوال، من التصميم حتى التسليم',
+   'The website, from design to delivery',
+   'الموقع، من التصميم حتى التسليم',
    'Business owners want to know quickly whether they qualify and what they would pay each month, before they share any documents.',
    'صاحب المنشأة يريد أن يعرف بسرعة إن كان مؤهلًا وكم سيدفع كل شهر، قبل أن يشارك أي مستند.',
-   'Start with no backend: requests land in a Google Sheet the client already knows how to use, so the platform could launch without waiting for a server.',
-   'البداية بلا خادم: الطلبات تصل إلى Google Sheet يعرف العميل استخدامه، فتنطلق المنصة دون انتظار خادم.'),
+   'Let the calculator answer the first question on the page itself, and keep the site static so it loads at once on any phone.',
+   'ترك الحاسبة تجيب عن السؤال الأول في الصفحة نفسها، وإبقاء الموقع ثابتًا ليفتح فورًا على أي جوال.'),
+  ('wajhni-app',
+   'live',
+   true,
+   6,
+   'Wajhni app',
+   'تطبيق وجهني',
+   'The Android and iOS app of Wajhni, a working-capital financing platform for small and medium businesses in Saudi Arabia, built for a Saudi client.
+
+What it does
+• Business financing requests and personal consultations, step by step
+• Requests saved to a Google Sheet through Apps Script, with duplicate and formula-injection checks
+• An optional WhatsApp hand-off with the request details after saving
+• Financing services, how it works and contact, all in Arabic and right to left
+
+Under the hood
+• Riverpod 3 with MVVM and a feature-first structure
+• A design system of its own, shared with the website''s look
+• iOS builds uploaded to TestFlight from CI, without a Mac',
+   'تطبيق Android وiOS لوجهني، منصّة تمويل رأس المال العامل للمنشآت الصغيرة والمتوسطة في السعودية، لعميل سعودي.
+
+ما يقدّمه
+• طلبات تمويل المنشآت والاستشارات الفردية، خطوة بخطوة
+• الطلبات تُحفظ في Google Sheet عبر Apps Script، مع منع التكرار وحقن الصيغ
+• تحويل اختياري إلى واتساب بتفاصيل الطلب بعد حفظه
+• خدمات التمويل وطريقة العمل والتواصل، كلها بالعربية ومن اليمين لليسار
+
+من الداخل
+• Riverpod 3 بنمط MVVM وبنية حسب الميزات
+• نظام تصميم خاص، بنفس هوية الموقع
+• بناء iOS يُرفع إلى TestFlight من CI بلا جهاز Mac',
+   'Mobile',
+   array['Flutter', 'Riverpod', 'Dart']::text[],
+   '/projects/wajhni/app-home.webp',
+   array['/projects/wajhni/app-home.webp', '/projects/wajhni/app-request.webp', '/projects/wajhni/app-services.webp', '/projects/wajhni/app-contact.webp', '/projects/wajhni/app-steps.webp', '/projects/wajhni/app-how.webp']::text[],
+   '',
+   '',
+   '',
+   'The Flutter app, from design to delivery',
+   'تطبيق Flutter، من التصميم حتى التسليم',
+   'Business owners want to ask for financing from their phone, in a few steps, without an account or a long form.',
+   'صاحب المنشأة يريد طلب التمويل من جواله بخطوات قليلة، بلا حساب ولا نموذج طويل.',
+   'Start with no backend: requests land in a Google Sheet the client already knows how to use, so the app could launch without waiting for a server.',
+   'البداية بلا خادم: الطلبات تصل إلى Google Sheet يعرف العميل استخدامه، فينطلق التطبيق دون انتظار خادم.'),
   ('raml',
    'live',
    true,

@@ -1751,5 +1751,22 @@
       "width": 960,
       "height": 960
     }
+  ],
+  "/projects/wajhni/calculator.webp": [
+    {
+      "src": "/images/1a6b2edd4dd3-480.webp",
+      "width": 480,
+      "height": 222
+    },
+    {
+      "src": "/images/1a6b2edd4dd3-640.webp",
+      "width": 640,
+      "height": 296
+    },
+    {
+      "src": "/images/1a6b2edd4dd3-960.webp",
+      "width": 960,
+      "height": 444
+    }
   ]
 }

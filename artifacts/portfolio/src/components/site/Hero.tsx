@@ -26,28 +26,31 @@ export default function Hero({ phones, projectCount, reviewCount, averageRating 
     <>
       <section className="wrap grid items-center gap-x-14 gap-y-10 pt-6 sm:pt-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:pt-12">
         <div className="min-w-0">
-          <p className="ledger mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
+          {/* The photo stands beside the lines, never wrapped in among them. */}
+          <div className="mb-7 flex items-center gap-4">
             {personalInfo.avatarUrl ? (
-              <span className="relative me-1 inline-block shrink-0">
+              <span className="relative inline-block shrink-0">
                 <ResponsiveImage
                   src={personalInfo.avatarUrl}
                   alt=""
-                  sizes="44px"
+                  sizes="64px"
                   loading="eager"
-                  className="size-11 rounded-full object-cover object-[50%_25%] ring-2 ring-mint/70 ring-offset-2 ring-offset-ink"
+                  className="size-14 rounded-full object-cover object-[50%_25%] ring-2 ring-mint/70 ring-offset-2 ring-offset-ink sm:size-16"
                 />
-                <span aria-hidden="true" className="absolute -end-0.5 bottom-0 size-3 rounded-full border-2 border-ink bg-mint" />
+                <span aria-hidden="true" className="absolute -end-0.5 bottom-0.5 size-3.5 rounded-full border-2 border-ink bg-mint" />
               </span>
             ) : (
-              <span aria-hidden="true" className="inline-block size-2 rounded-full bg-mint" />
+              <span aria-hidden="true" className="inline-block size-2 shrink-0 rounded-full bg-mint" />
             )}
-            {t.eyebrow.map((part, i) => (
-              <span key={part} className="whitespace-nowrap">
-                {i > 0 && <span aria-hidden="true" className="me-3 text-line-2 max-sm:hidden">/</span>}
-                {part}
-              </span>
-            ))}
-          </p>
+            <p className="ledger flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+              {t.eyebrow.map((part, i) => (
+                <span key={part} className="whitespace-nowrap">
+                  {i > 0 && <span aria-hidden="true" className="me-3 text-line-2 max-sm:hidden">/</span>}
+                  {part}
+                </span>
+              ))}
+            </p>
+          </div>
           <h1 className="display text-[clamp(38px,4.9vw,70px)]">
             {t.heroLines.map((line, i) => (
               <span key={line} className="hero-line block" style={{ animationDelay: `${i * 70}ms` }}>

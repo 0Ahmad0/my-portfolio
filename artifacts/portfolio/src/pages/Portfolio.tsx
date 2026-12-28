@@ -1,4 +1,6 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { Link } from "wouter";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { usePortfolio } from "@/contexts/PortfolioContext";
 import { siteCopy } from "@/lib/site-copy";
 import { sortExperience } from "@/lib/projects";
@@ -12,7 +14,16 @@ import Experience from "@/components/site/Experience";
 import About from "@/components/site/About";
 import Closing from "@/components/site/Closing";
 import { useReveal } from "@/components/site/useReveal";
-import { arrangeProjects, averageRating, heroPhones, highlightReviews, reviewFor } from "@/components/site/selectors";
+import { arrangeProjects, averageRating, heroPhones, highlightReviews, phonePicks, reviewFor } from "@/components/site/selectors";
+
+const PHONE = "(max-width: 1023px)";
+const onPhoneChange = (cb: () => void) => {
+  const media = window.matchMedia(PHONE);
+  media.addEventListener("change", cb);
+  return () => media.removeEventListener("change", cb);
+};
+/** Phones show a short pick of projects and a link to all of them. */
+const useIsPhone = () => useSyncExternalStore(onPhoneChange, () => window.matchMedia(PHONE).matches, () => false);
 
 export default function Portfolio() {
   const { language, isLoading, siteProjects, siteTestimonials, experience, siteEducation, siteCertificates } = usePortfolio();
@@ -36,7 +47,13 @@ export default function Portfolio() {
   const reviewOf = (p: Parameters<typeof reviewFor>[0]) => reviewFor(p, siteTestimonials);
   const quoted = panels.map(reviewOf).filter((r): r is NonNullable<typeof r> => Boolean(r));
   const average = averageRating(siteTestimonials);
-  const total = (featured ? 1 : 0) + panels.length;
+  const phone = useIsPhone();
+  const picks = useMemo(() => phonePicks([...live, ...inProgress]), [live, inProgress]);
+  const short = phone && picks.length > 0;
+  const shown = short ? picks : panels;
+  const lead = short ? undefined : featured;
+  const total = (lead ? 1 : 0) + shown.length;
+  const More = ar ? ArrowLeft : ArrowRight;
 
   return (
     <div className="site min-h-[100dvh]">
@@ -52,12 +69,23 @@ export default function Portfolio() {
           averageRating={average}
         />
         <div id="work" className="mt-4">
-          {featured && <Featured project={featured} index={1} total={total} />}
-          <ProjectPanels projects={panels} reviewFor={reviewOf} startIndex={featured ? 2 : 1} total={total} />
+          {lead && <Featured project={lead} index={1} total={total} />}
+          <ProjectPanels projects={shown} reviewFor={reviewOf} startIndex={lead ? 2 : 1} total={total} />
         </div>
         <div className="relative z-10 bg-ink">
-          <WorkList title={t.wipTitle} meta={t.wipCount(inProgress.length)} projects={inProgress} />
-          {listed.length > 0 && <WorkList title={t.moreWork} projects={listed} />}
+          {short ? (
+            <div className="wrap pt-14 pb-4">
+              <Link href="/projects" className="btn btn-primary w-full justify-center">
+                {t.allProjects}
+                <More className="size-[18px]" strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </div>
+          ) : (
+            <>
+              <WorkList title={t.wipTitle} meta={t.wipCount(inProgress.length)} projects={inProgress} />
+              {listed.length > 0 && <WorkList title={t.moreWork} projects={listed} />}
+            </>
+          )}
           <Reviews shown={highlightReviews(siteTestimonials, quoted, ar)} all={siteTestimonials} average={average} />
           <Experience jobs={sortExperience(experience)} />
           <About education={siteEducation} certificates={siteCertificates} />
