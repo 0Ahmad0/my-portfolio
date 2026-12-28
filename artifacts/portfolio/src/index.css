@@ -414,11 +414,9 @@ body {
   background: radial-gradient(circle at 35% 35%, #1d2a33 0 22%, #050606 30%);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
-.device-plain {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 6%;
+.phone > .device-screen.device-fit {
+  object-fit: contain;
+  object-position: center;
 }
 
 /* Browser window around a website screenshot. */

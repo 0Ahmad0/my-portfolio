@@ -27,17 +27,16 @@ export default function Shot({ src, alt, sizes, className = "shot", style, prior
   const known = imageSize(src);
   // Phone screens sit in a device frame and screenshots marked "browser" in a window frame.
   const classes = className.split(" ");
-  // A database image as wide as 9:16 is a store graphic that already draws a phone,
-  // so it goes bare; a taller one is a real screenshot and gets the frame.
   const remote = /^https?:/.test(src);
-  const storeGraphic = classes.includes("phone") && remote && (!known || known.width / known.height > 0.5);
-  const frame = storeGraphic ? undefined : classes.includes("phone") ? "device" : classes.includes("browser") ? "window" : undefined;
+  const frame = classes.includes("phone") ? "device" : classes.includes("browser") ? "window" : undefined;
+  // Store graphics from the database are wider than the phone screen: show them whole.
+  const fit = frame === "device" && known && known.width / known.height > 0.5 ? " device-fit" : "";
   const picture = (
     <ResponsiveImage
       src={src}
       alt={alt}
       sizes={sizes}
-      className={frame ? `${frame}-screen` : storeGraphic ? "device-plain" : className}
+      className={frame ? `${frame}-screen${fit}` : className}
       style={{ ...(known ? null : { aspectRatio: fallbackAspect, objectFit: "cover" }), ...(frame ? null : style) }}
       {...(priority ? { loading: "eager", fetchPriority: "high" } : {})}
     />
