@@ -599,10 +599,18 @@ What comes next
     sortOrder: 8,
     title: "Telegram Quiz Scheduler",
     titleAr: "بوت الكويزات",
-    category: "Web",
+    category: "Bot",
     tags: ["Python", "aiogram", "Gemini", "Ollama"],
-    imageUrl: "/projects/quiz-bot/avatar.webp",
-    images: ["/projects/quiz-bot/avatar.webp"],
+    imageUrl: "/projects/quiz-bot/welcome.webp",
+    images: [
+      "/projects/quiz-bot/welcome.webp",
+      "/projects/quiz-bot/sections.webp",
+      "/projects/quiz-bot/answer.webp",
+      "/projects/quiz-bot/question.webp",
+      "/projects/quiz-bot/start.webp",
+      "/projects/quiz-bot/cpp.webp",
+      "/projects/quiz-bot/language.webp",
+    ],
     githubUrl: "https://github.com/0Ahmad0/telegram-quiz-scheduler",
     description: `A Telegram bot that turns a question into a native quiz poll in any group or forum topic, posted now or on a schedule, with Arabic and English menus.
 

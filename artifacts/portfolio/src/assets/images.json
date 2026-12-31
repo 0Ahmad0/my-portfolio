@@ -1768,5 +1768,124 @@
       "width": 960,
       "height": 444
     }
+  ],
+  "/projects/quiz-bot/welcome.webp": [
+    {
+      "src": "/images/a4d42b8d11de-480.webp",
+      "width": 480,
+      "height": 1040
+    },
+    {
+      "src": "/images/a4d42b8d11de-640.webp",
+      "width": 640,
+      "height": 1387
+    },
+    {
+      "src": "/images/a4d42b8d11de-960.webp",
+      "width": 960,
+      "height": 2080
+    }
+  ],
+  "/projects/quiz-bot/sections.webp": [
+    {
+      "src": "/images/6f3b8d13bfc5-480.webp",
+      "width": 480,
+      "height": 1040
+    },
+    {
+      "src": "/images/6f3b8d13bfc5-640.webp",
+      "width": 640,
+      "height": 1387
+    },
+    {
+      "src": "/images/6f3b8d13bfc5-960.webp",
+      "width": 960,
+      "height": 2080
+    }
+  ],
+  "/projects/quiz-bot/answer.webp": [
+    {
+      "src": "/images/52bd90d4e0d3-480.webp",
+      "width": 480,
+      "height": 1040
+    },
+    {
+      "src": "/images/52bd90d4e0d3-640.webp",
+      "width": 640,
+      "height": 1387
+    },
+    {
+      "src": "/images/52bd90d4e0d3-960.webp",
+      "width": 960,
+      "height": 2080
+    }
+  ],
+  "/projects/quiz-bot/question.webp": [
+    {
+      "src": "/images/a2873fcd7ab5-480.webp",
+      "width": 480,
+      "height": 1040
+    },
+    {
+      "src": "/images/a2873fcd7ab5-640.webp",
+      "width": 640,
+      "height": 1387
+    },
+    {
+      "src": "/images/a2873fcd7ab5-960.webp",
+      "width": 960,
+      "height": 2080
+    }
+  ],
+  "/projects/quiz-bot/start.webp": [
+    {
+      "src": "/images/187c0a854bda-480.webp",
+      "width": 480,
+      "height": 1040
+    },
+    {
+      "src": "/images/187c0a854bda-640.webp",
+      "width": 640,
+      "height": 1387
+    },
+    {
+      "src": "/images/187c0a854bda-960.webp",
+      "width": 960,
+      "height": 2080
+    }
+  ],
+  "/projects/quiz-bot/cpp.webp": [
+    {
+      "src": "/images/8c4cc7b20265-480.webp",
+      "width": 480,
+      "height": 1040
+    },
+    {
+      "src": "/images/8c4cc7b20265-640.webp",
+      "width": 640,
+      "height": 1387
+    },
+    {
+      "src": "/images/8c4cc7b20265-960.webp",
+      "width": 960,
+      "height": 2080
+    }
+  ],
+  "/projects/quiz-bot/language.webp": [
+    {
+      "src": "/images/463f2ee685d5-480.webp",
+      "width": 480,
+      "height": 1040
+    },
+    {
+      "src": "/images/463f2ee685d5-640.webp",
+      "width": 640,
+      "height": 1387
+    },
+    {
+      "src": "/images/463f2ee685d5-960.webp",
+      "width": 960,
+      "height": 2080
+    }
   ]
 }
